@@ -10,7 +10,7 @@
   "deliverable": "A 60+ page read-deck built on secondary research and expert interviews, delivered over a roughly 11-week, semester-long engagement and closing with a final presentation to the client.",
   "statement": "Our teams spend a semester inside a market a client is weighing, and come back with actionable insights.",
   "photoStatement": {
-    "_note": "Text laid over the full-bleed Custom House photo on the home page.",
+    "_note": "Text on the home Custom House composite band (PhotoBand). The expert-call figure under it comes from stats.json expertCalls.",
     "eyebrow": "Expert insights",
     "text": "Calls with industry experts test what secondary research alone can't settle."
   },

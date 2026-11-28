@@ -13,6 +13,7 @@ import caseData from '../data/case-studies.json';
 import placementData from '../data/placements.json';
 import recruiting from '../data/recruiting.json';
 import { lqip } from '../lib/lqip';
+import statsData from '../data/stats.json';
 
 // Placements: only the "featured" names, grouped by path, in their featured order.
 const pathLabels = { banking: 'Banking', consulting: 'Consulting', investing: 'Investing' } as const;
@@ -104,7 +105,7 @@ const r = recruiting.recruiting;
     </div>
   </section>
 
-  <PhotoBand photo={photos.customHouse} size="short" eyebrow={site.photoStatement.eyebrow} text={site.photoStatement.text} />
+  <PhotoBand photo={photos.customHouse} eyebrow={site.photoStatement.eyebrow} text={site.photoStatement.text} stat={statsData.stats.find((s) => s.id === 'expertCalls')} />
 
   <section class="section section-alt">
     <div class="container">

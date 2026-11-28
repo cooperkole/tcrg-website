@@ -109,7 +109,7 @@ function init() {
     }
 
     // ---- Stats count-up (exact final text; screen readers get the real value) ----
-    document.querySelectorAll<HTMLElement>('.stat dd').forEach((dd) => {
+    document.querySelectorAll<HTMLElement>('.stat dd, [data-countup]').forEach((dd) => {
       const final = (dd.dataset.final ??= dd.textContent?.trim() ?? '');
       const m = final.match(/^(\D*)(\d[\d,]*)(.*)$/);
       if (!m || !belowFold(dd)) return;

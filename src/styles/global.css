@@ -205,25 +205,22 @@ html.lenis, html.lenis body { height: auto; }
 .hero-sub { font-size: var(--step-1); max-width: 36rem; margin-top: 1.75rem; color: var(--on-dark-2); }
 
 /* ---------- Photo band (home composite only; hard edges since Step 14a) ---------- */
+/* Composite band (Step 14b): hard edges, one left-side navy scrim, content on the image. */
 .photo-band { margin: 0; }
-.photo-band-frame { position: relative; overflow: hidden; }
+.photo-band-frame { position: relative; overflow: hidden; display: grid; }
+.photo-band-frame > * { grid-area: 1 / 1; }
 .photo-band picture { display: block; }
-.photo-band img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-@media (min-width: 700px) { .photo-band img { aspect-ratio: 16 / 7; max-height: 44rem; } }
-/* Shorter bands */
-.photo-band-short img { aspect-ratio: 4 / 3; }
-.photo-band-thin img { aspect-ratio: 2 / 1; }
-@media (min-width: 700px) {
-  .photo-band-short img { aspect-ratio: 16 / 5.5; max-height: 34rem; }
-  .photo-band-thin img { aspect-ratio: 16 / 4.5; max-height: 28rem; }
-}
-/* Full-bleed image with overlaid text: flat ink scrim (no gradient), text bottom-left. */
-.photo-band-overlay .photo-band-frame::after { content: ''; position: absolute; inset: 0; background: rgba(14, 26, 43, .55); }
-.photo-band-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(2rem, 6vw, 4.5rem); color: var(--ivory); }
-.photo-band-overlay .eyebrow { color: var(--ivory); }
-.photo-band-overlay .eyebrow::before { background: var(--tufts-blue); }
+.photo-band img { display: block; width: 100%; height: 100%; min-height: 34rem; object-fit: cover; }
+@media (min-width: 700px) { .photo-band img { aspect-ratio: 16 / 7; min-height: 30rem; max-height: 44rem; } }
+.photo-band-scrim { position: relative; z-index: 1; background: linear-gradient(90deg, rgba(14, 26, 43, .92) 0%, rgba(14, 26, 43, .78) 38%, rgba(14, 26, 43, .25) 72%, rgba(14, 26, 43, 0) 100%); }
+@media (max-width: 699px) { .photo-band-scrim { background: linear-gradient(90deg, rgba(14, 26, 43, .9) 0%, rgba(14, 26, 43, .72) 60%, rgba(14, 26, 43, .45) 100%); } }
+.photo-band-text { position: relative; z-index: 2; align-self: center; padding-block: clamp(3rem, 7vw, 5rem); color: var(--ivory); }
+.photo-band .eyebrow { color: var(--ivory); }
+.photo-band .eyebrow::before { background: var(--tufts-blue); }
 .photo-band-statement { margin: 0; max-width: 20ch; font-family: var(--font-display); font-size: var(--step-3); font-weight: 300; line-height: 1.12; letter-spacing: -.015em; }
-@media (max-width: 699px) { .photo-band-overlay img { aspect-ratio: 4 / 5; } .photo-band-overlay.photo-band-short img { aspect-ratio: 1 / 1; } }
+.photo-band-stat { display: flex; align-items: baseline; gap: 1rem; margin: clamp(2rem, 4vw, 2.75rem) 0 0; padding-top: 1.25rem; max-width: 26rem; border-top: 1px solid var(--hairline-dark); }
+.photo-band-num { font-family: var(--font-display); font-size: var(--step-num); font-weight: 300; line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.photo-band-label { color: var(--on-dark-2); font-size: .9375rem; line-height: 1.4; max-width: 12rem; }
 
 /* ---------- Editorial image (Step 14a): the one inset photo treatment ---------- */
 .ed-img { margin: 0; }
@@ -236,7 +233,11 @@ html.lenis, html.lenis body { height: auto; }
 .ed-img-caption { font-size: .9375rem; font-weight: 550; font-variant-caps: all-small-caps; letter-spacing: .1em; color: var(--ink); }
 .section-dark .ed-img-caption { color: var(--ivory); }
 /* Inset placements */
-.page-head .ed-img { margin-top: clamp(2.5rem, 6vw, 4.5rem); max-width: 56rem; }
+/* Work hero split (Step 14b): headline + lede left, framed 4:5 photo right; stacks below 900px. */
+.page-head-split { display: grid; gap: clamp(2.5rem, 6vw, 4rem); align-items: center; }
+.page-head-split .lede { margin-bottom: 0; }
+.page-head-split .ed-img { max-width: 28rem; }
+@media (min-width: 900px) { .page-head-split { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 6rem); } .page-head-split .ed-img { max-width: none; } }
 .media-split { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
 @media (min-width: 900px) { .media-split { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 6rem); } }
 @media (min-width: 900px) { .media-split > .ed-img { position: sticky; top: 7rem; } }

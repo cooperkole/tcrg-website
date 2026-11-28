@@ -17,11 +17,13 @@ const team = stats.projectTeam;
 ---
 <Base title="Our Work | Tufts Capital Research Group" description="Services, engagement process and selected sectors from Tufts Capital Research Group.">
   <section class="page-head">
-    <div class="container">
-      <p class="eyebrow">Our Work</p>
-      <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
-      <p class="lede">{site.whatWeDo}</p>
-      <EditorialImage src={photos.rowesWharf.src} alt={photos.rowesWharf.alt} file={photos.rowesWharf.file} focus={photos.rowesWharf.focus} caption={photos.rowesWharf.caption} sizes="(min-width: 1280px) 1200px, 100vw" />
+    <div class="container page-head-split">
+      <div>
+        <p class="eyebrow">Our Work</p>
+        <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
+        <p class="lede">{site.whatWeDo}</p>
+      </div>
+      <EditorialImage src={photos.rowesWharf.src} alt={photos.rowesWharf.alt} file={photos.rowesWharf.file} ratio="4:5" focus={photos.rowesWharf.focus} caption={photos.rowesWharf.caption} sizes="(min-width: 900px) 34vw, (min-width: 480px) 28rem, 100vw" />
     </div>
   </section>
 

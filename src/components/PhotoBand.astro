@@ -1,19 +1,22 @@
 ---
-// Full-bleed photograph with overlaid text: the home Custom House composite only
-// (Step 14b reworks it). Hard edges since Step 14a: no masks or fades. Every other photo
-// uses EditorialImage (inset, captioned). Optional overlay = eyebrow + statement.
+// Full-bleed composite band (Step 14b, docs/BRIEF-V3.md): the home Custom House photo
+// only. Hard edges top and bottom, one left-side navy -> transparent scrim, and content
+// on the image: eyebrow, statement, and optionally one figure from stats.json (same
+// source as the stats band) with its "as of" date. Every other photo uses EditorialImage.
 import { Picture } from 'astro:assets';
 import type { Photo } from '../data/photos';
 interface Props {
   photo: Photo;
   eyebrow?: string;
   text?: string;
-  size?: 'default' | 'short' | 'thin';
+  /** A stats.json entry; dynamicDate appends the visitor's date (as in StatsBand). */
+  stat?: { value: string; label: string; dynamicDate?: boolean };
 }
-const { photo, eyebrow, text, size = 'default' } = Astro.props;
-const overlay = Boolean(text);
+const { photo, eyebrow, text, stat } = Astro.props;
+const showStat = stat && stat.value && stat.value !== 'TBD';
+const buildDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
-<figure class:list={['photo-band', `photo-band-${size}`, { 'photo-band-overlay': overlay }]}>
+<figure class="photo-band">
   <div class="photo-band-frame">
     <Picture
       src={photo.src}
@@ -26,11 +29,24 @@ const overlay = Boolean(text);
       decoding="async"
       style={photo.focus ? `object-position: ${photo.focus}` : undefined}
     />
-    {overlay && (
-      <div class="photo-band-text container">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-        <p class="photo-band-statement">{text}</p>
-      </div>
-    )}
+    <div class="photo-band-scrim" aria-hidden="true"></div>
+    <div class="photo-band-text container">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      {text && <p class="photo-band-statement">{text}</p>}
+      {showStat && (
+        <p class="photo-band-stat">
+          <span class="photo-band-num" data-countup>{stat.value}</span>
+          <span class="photo-band-label">{stat.label}{stat.dynamicDate && <> <time class="js-today">{buildDate}</time></>}</span>
+        </p>
+      )}
+    </div>
   </div>
 </figure>
+<script is:inline>
+  (function () {
+    var d = new Date();
+    var text = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    document.querySelectorAll('.photo-band .js-today').forEach(function (el) { el.textContent = text; el.setAttribute('datetime', iso); });
+  })();
+</script>

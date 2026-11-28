@@ -1,7 +1,7 @@
 # TCRG website: progress
 
 ## Status
-Current step: 14a done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14b.
+Current step: 14b done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14c.
 Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not connected, see DEPLOY.md)   Repo: https://github.com/cooperkole/tcrg-website (public)
 
 ## Steps
@@ -22,7 +22,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 14 (2026-11-26): Cooper's v3 feedback (see section below)
 - [x] Step 15 (2026-11-27): grayscale headshots with color on hover, team counts beside AUM, Member Placement copy, BCG in featured placements, chemicals summary
 - [x] Step 14a (v3, 2026-11-28): Image system: EditorialImage, sharp grade, hard edges, 3:2 / 4:5, caption (no credits, Cooper 2026-11-28), clip wipe. Also done early: Lower Manhattan deleted; Ballou beside the origin timeline; group photos in (see Step 14a notes)
-- [ ] Step 14b (v3): Composites: Custom House composite band (scrim, expert-call count + as-of date, delete tint block), Work split hero (Rowes Wharf 4:5 right; now a capped 3:2 inset under the lede). Already done in 14a: Lower Manhattan removed, Ballou two-column, group photos
+- [x] Step 14b (v3, 2026-11-28): Composites: Custom House composite band (scrim, expert-call count + as-of date, delete tint block), Work split hero (Rowes Wharf 4:5 right; now a capped 3:2 inset under the lede). Already done in 14a: Lower Manhattan removed, Ballou two-column, group photos
 - [ ] Step 14c (v3): Home restructure (investors first): work + deck stack, statement + rail, headshot mosaic + grouped placements. Stats band per Cooper 2026-11-28: keep "Active projects 2"; drop PL/RL counts, show "20+ analysts"; add "72 pages, average deck length" and "15+ projects completed"
 - [ ] Step 14d (v3): Pacing (reveals 400-500ms at ~85%, >=0.6 start opacity, padding cut ~1/3, no 3 template sections in a row)
 - [ ] Step 14e (v3): QA (V2 Step 13 + 1440/390 screenshots, grade contact sheet, confidentiality grep, Lighthouse mobile >= 90)
@@ -80,7 +80,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - src/data/timelines.json (Step 12): analystWeek (phases with day positions 0=Tue..7=next Tue), engagement (subline + 5 steps; was site.json process), recruiting (steps + dates; was recruiting.json timeline), origin (3 entries). Components: Stepper.astro (recruiting, origin; rail via ::before/::after, --fill), WeekTrack.astro. Work page process markup inline (.process-pin)
 - src/data/*.json: site (copy, services, contact, testimonials), team (eboard, members grouped projectLeads/researchLeads/analysts, founders, groupPhotos), advisors (intro + 5), clients (alphabetical, verify/anonymous flags), case-studies (+ sampleDeck.available=false), stats (TBD = hide), placements (path: banking/consulting/investing), recruiting (status upcoming, banner per status, timeline TBD)
 - src/data/aum.ts: sourced AUM per client, aumLabel = "$700B+" (total 741.8 rounded down to $50B): Bain ~225 (Aug 2026), HarbourVest 167.9 (6/30/26), Cambridge Associates 326.7 regulatory AUM (Form ADV, 12/31/25), CF Private Equity 17.53 regulatory AUM (Form ADV, Oct 2026), CORE Industrial Partners 1.58 committed capital (site), Tufts 3.1 (5/2026)
-- Photos (Step 14a): originals in source/photos/ + source/group-photos/ (git-ignored: 10 MB each with editing metadata; local only, copies in HEADSHOTS/); `node scripts/grade-photos.mjs` writes graded JPGs to src/assets/photos/ + src/assets/group-photos/ (place grade: 35% sat, 62% ink/slate/ivory duotone; people grade lighter; hero copied ungraded). src/data/photos.ts (alt, file, caption, author, license, focus). src/components/EditorialImage.astro = the one inset treatment (props src, alt, file, ratio 3:2|4:5, focus, caption, sizes; blur-up via lqip(path in src/assets)). .media-split = text 7fr + image 5fr (image sticky; steppers stay vertical inside). PhotoBand = home Custom House composite only (hard edges). Placement: home hero bostonDusk + customHouse band; work rowesWharf (page-head inset); about ballouHall (beside story); join beaconHill 4:5 (beside recruiting timeline). CREDITS.md at root
+- Photos (Step 14a): originals in source/photos/ + source/group-photos/ (git-ignored: 10 MB each with editing metadata; local only, copies in HEADSHOTS/); `node scripts/grade-photos.mjs` writes graded JPGs to src/assets/photos/ + src/assets/group-photos/ (place grade: 35% sat, 62% ink/slate/ivory duotone; people grade lighter; hero copied ungraded). src/data/photos.ts (alt, file, caption, author, license, focus). src/components/EditorialImage.astro = the one inset treatment (props src, alt, file, ratio 3:2|4:5, focus, caption, sizes; blur-up via lqip(path in src/assets)). .media-split = text 7fr + image 5fr (image sticky; steppers stay vertical inside). PhotoBand = home Custom House composite only (hard edges; Step 14b). Placement: home hero bostonDusk + customHouse band; work rowesWharf (4:5 in the page-head split, Step 14b); about ballouHall (beside story); join beaconHill 4:5 (beside recruiting timeline). CREDITS.md at root
 - src/assets/headshots/, src/assets/clients/ (empty; README convention: photo field = file name there)
 - .github/workflows/deploy.yml (withastro/action@v6 + deploy-pages@v5, on push to main). Build job env SITE_URL/BASE_PATH = github.io preview; delete when domain connects (DEPLOY.md step 4)
 - Base path: astro.config.mjs reads SITE_URL/BASE_PATH (defaults = custom domain, '/'); redirect targets prefixed via to(). src/lib/paths.ts withBase()/stripBase(): ALL internal links/public assets must use withBase('/x')
@@ -122,6 +122,11 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - Credits: none on the site. BRIEF-V3 asked for a caption credit; Cooper chose to remove it (2026-11-28), keeping the 2026-11-26 decision. Captions are place names only; CREDITS.md is the record
 - Group photos (Cooper 2026-11-28, HEADSHOTS/): board.jpg ("FINAL TCRG BOARD"), group-1.jpg ("Bain Cap Project Group 1": renamed, client name kept off the site), group-2.jpg, new-analyst-class.jpg. About shows 4 across >=1000px, 2 across, 1 below 480px. team.json groupPhotos: label, photo, alt, focus; groupPhotosIntro
 - Checked 1440 + 390 in the browser pane (About, Work, Join, Home band); build 0 warnings; no console errors
+
+## Step 14b notes (2026-11-28)
+- Home Custom House band = composite (src/components/PhotoBand.astro): hard edges, one left navy -> transparent scrim (stronger, still left-anchored, below 700px), eyebrow + line from site.json photoStatement, plus the expert-call figure from stats.json expertCalls (same source as StatsBand) with the visitor's "as of" date. Number counts up ([data-countup] added to the stats count-up selector). Old flat full-frame scrim and the size/overlay variants removed
+- Work hero = .page-head-split: eyebrow/h1/lede left (7fr), Rowes Wharf 4:5 EditorialImage right (5fr) >=900px; stacks under the text below (max 28rem wide). No detached strip, no empty space under the hero
+- Checked 1440 + 390 in the browser pane (home band, Work hero); build 0 warnings; no console errors
 
 ## Archive
 - Steps 0-7 (2026-11-25): plan, Astro 7 repo, content, pages, design system, Commons photography, SEO (canonical/OG/JSON-LD/sitemap), GitHub Pages deploy (preview at /tcrg-website/). Cooper does DNS per DEPLOY.md; Wix untouched
