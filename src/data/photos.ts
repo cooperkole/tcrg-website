@@ -2,7 +2,7 @@
 // Sources: Wikimedia Commons. Each was checked by eye for subject, identifiable
 // people and third-party branding. Originals (2400px; beacon-hill.jpg cropped) are in
 // source/photos/; the files imported here are graded into the palette by
-// scripts/grade-photos.mjs (Step 14a). EditorialImage renders caption + credit.
+// scripts/grade-photos.mjs (Step 14a). EditorialImage renders the caption. No on-site credits (photographers consented; Cooper 2026-11-26, confirmed 2026-11-28); author/license kept here and in CREDITS.md as the record.
 import type { ImageMetadata } from 'astro';
 import bostonDusk from '../assets/photos/boston-skyline-harbor-dusk.jpg';
 import rowesWharf from '../assets/photos/boston-rowes-wharf-harbor.jpg';
@@ -88,6 +88,3 @@ export const photos = {
     focus: '50% 48%',
   },
 } satisfies Record<string, Photo>;
-
-/** "Photo: author, license" line for captions. */
-export const creditFor = (p: Photo) => `Photo: ${p.author}, ${p.license}`;

@@ -2,7 +2,7 @@
 // The one image treatment for every editorial photo (Step 14a, docs/BRIEF-V3.md).
 // Inset on the grid (never full-bleed), hard edges, 3:2 landscape or 4:5 portrait,
 // object-fit cover on an explicit focal point, blur-up LQIP under AVIF/WebP srcset.
-// Caption: hairline rule, small-caps caption left, credit right (smaller, same line).
+// Caption: hairline rule, small-caps caption. No photo credits on the site (Cooper, 2026-11-28).
 // Photos arrive already graded into the palette (scripts/grade-photos.mjs).
 // Motion (src/scripts/motion.ts, [data-ed-img]): scroll-linked clip-path inset wipe plus
 // a small in-frame parallax; static under prefers-reduced-motion (motion chunk not loaded).
@@ -19,12 +19,11 @@ interface Props {
   /** Focal point as CSS object-position, e.g. "50% 40%". */
   focus?: string;
   caption?: string;
-  credit?: string;
   sizes?: string;
   class?: string;
 }
 const {
-  src, alt, file, ratio = '3:2', focus = '50% 50%', caption, credit,
+  src, alt, file, ratio = '3:2', focus = '50% 50%', caption,
   sizes = '(min-width: 1200px) 760px, 100vw', class: cls,
 } = Astro.props;
 const placeholder = await lqip(file);
@@ -44,10 +43,7 @@ const shape = ratio === '4:5' ? 'portrait' : 'landscape';
       decoding="async"
     />
   </div>
-  {(caption || credit) && (
-    <figcaption class="ed-img-cap">
-      {caption && <span class="ed-img-caption">{caption}</span>}
-      {credit && <span class="ed-img-credit">{credit}</span>}
-    </figcaption>
+  {caption && (
+    <figcaption class="ed-img-cap"><span class="ed-img-caption">{caption}</span></figcaption>
   )}
 </figure>

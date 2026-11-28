@@ -23,6 +23,7 @@ Content parity with the old Wix site is done (services, roles, weekly analyst ti
 * Chemicals: removed from the home page (home shows two project cards plus the deck preview). Keeps its labeled placeholder on Our Work. Supersedes BRIEF-V2 Step 10 for the home page only.
 * Lower Manhattan photo: removed. Not replaced unless a Boston/Tufts image with a compatible license is supplied (keep CC credit rules from the original brief).
 * No feathered/faded image edges anywhere on the site.
+* Photo credits (2026-11-28, after 14a): removed. Captions show the place name only; the Step 14a credit line and the CC credit rule above do not apply (photographers consented to no credit). CREDITS.md stays the record.
 
 ## Step 14a: Image system (one treatment, applied everywhere)
 

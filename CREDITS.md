@@ -1,6 +1,6 @@
 # Image credits
 
-All photographs are from Wikimedia Commons. Each was checked by eye before use (subject matches the alt text, no identifiable person as subject, no third-party logos or branding). Originals (resized to 2400px wide) are in `source/photos/`; `scripts/grade-photos.mjs` writes the palette-graded copies the site uses to `src/assets/photos/` (Step 14a; the home hero is copied ungraded). Astro serves AVIF/WebP at responsive sizes. Inset photos show the credit in their caption line ("Photo: author, license"), per BRIEF-V3 Step 14a; the home hero and the Custom House band (CC0) have no on-image credit. Metadata lives in `src/data/photos.ts`.
+All photographs are from Wikimedia Commons. Each was checked by eye before use (subject matches the alt text, no identifiable person as subject, no third-party logos or branding). Originals (resized to 2400px wide) are in `source/photos/`; `scripts/grade-photos.mjs` writes the palette-graded copies the site uses to `src/assets/photos/` (Step 14a; the home hero is copied ungraded). Astro serves AVIF/WebP at responsive sizes. No credit is shown on the site: the photographers consented to use without one (Cooper, 2026-11-26; confirmed 2026-11-28 over BRIEF-V3's caption credit). This file is the record. Metadata lives in `src/data/photos.ts`.
 
 | File | Used on | Shows | Photographer | License | Source |
 |---|---|---|---|---|---|

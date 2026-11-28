@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PersonCard from '../components/PersonCard.astro';
 import EditorialImage from '../components/EditorialImage.astro';
-import { photos, creditFor } from '../data/photos';
+import { photos } from '../data/photos';
 import site from '../data/site.json';
 import timelines from '../data/timelines.json';
 import Stepper from '../components/Stepper.astro';
@@ -46,7 +46,7 @@ const groupPhotos = team.groupPhotos;
         <p>{site.origin}</p>
         <Stepper items={timelines.origin} numbered={false} class="stepper-origin" />
       </div>
-      <EditorialImage src={photos.ballouHall.src} alt={photos.ballouHall.alt} file={photos.ballouHall.file} focus={photos.ballouHall.focus} caption={photos.ballouHall.caption} credit={creditFor(photos.ballouHall)} sizes="(min-width: 900px) 40vw, 100vw" />
+      <EditorialImage src={photos.ballouHall.src} alt={photos.ballouHall.alt} file={photos.ballouHall.file} focus={photos.ballouHall.focus} caption={photos.ballouHall.caption} sizes="(min-width: 900px) 40vw, 100vw" />
     </div>
   </section>
 

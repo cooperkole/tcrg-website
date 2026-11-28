@@ -3,7 +3,7 @@ import { withBase } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import ContactCta from '../components/ContactCta.astro';
 import EditorialImage from '../components/EditorialImage.astro';
-import { photos, creditFor } from '../data/photos';
+import { photos } from '../data/photos';
 import site from '../data/site.json';
 import timelines from '../data/timelines.json';
 import DeckViewer from '../components/DeckViewer.astro';
@@ -21,7 +21,7 @@ const team = stats.projectTeam;
       <p class="eyebrow">Our Work</p>
       <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
       <p class="lede">{site.whatWeDo}</p>
-      <EditorialImage src={photos.rowesWharf.src} alt={photos.rowesWharf.alt} file={photos.rowesWharf.file} focus={photos.rowesWharf.focus} caption={photos.rowesWharf.caption} credit={creditFor(photos.rowesWharf)} sizes="(min-width: 1280px) 1200px, 100vw" />
+      <EditorialImage src={photos.rowesWharf.src} alt={photos.rowesWharf.alt} file={photos.rowesWharf.file} focus={photos.rowesWharf.focus} caption={photos.rowesWharf.caption} sizes="(min-width: 1280px) 1200px, 100vw" />
     </div>
   </section>
 
