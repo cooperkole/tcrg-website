@@ -145,6 +145,17 @@ function init() {
       });
     });
 
+    // ---- Home deck stack (Step 14c): slides fan out from a tight stack as it scrolls in ----
+    // CSS default is the fanned state (--fan: 1), so reduced motion gets a static stack.
+    document.querySelectorAll<HTMLElement>('[data-deck-stack] .deck-stack-cards').forEach((cards) => {
+      if (!belowFold(cards)) return;
+      gsap.fromTo(cards, { '--fan': 0.12 }, {
+        '--fan': 1, ease: 'none',
+        scrollTrigger: { trigger: cards, start: 'top 90%', end: 'center 55%', scrub: 0.5 },
+      });
+      undo.push(() => gsap.set(cards, { clearProps: '--fan' }));
+    });
+
     // ---- Photo bands: slow parallax inside the frame ----
     document.querySelectorAll<HTMLElement>('.photo-band').forEach((band) => {
       const img = band.querySelector('img');
@@ -288,7 +299,7 @@ function init() {
     }));
 
     // ---- Reveals: short, staggered, early ----
-    const groups = '.pillars, .people, .placements, .work-cards, .process-mini, .placement-teaser, .ctas, .split, .faq';
+    const groups = '.pillars, .mosaic, .people, .placements, .work-cards, .process-mini, .placement-teaser, .ctas, .split, .faq';
     document.querySelectorAll<HTMLElement>('main section:not(.hero):not(.statement-band) > .container').forEach((box) => {
       if (!belowFold(box)) return;
       const items: Element[] = [];

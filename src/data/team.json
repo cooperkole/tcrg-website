@@ -244,12 +244,6 @@
   ],
   "groupPhotos": [
     {
-      "label": "Board",
-      "photo": "board.jpg",
-      "alt": "The Fall 2026 TCRG board in suits on a brick staircase",
-      "focus": "50% 40%"
-    },
-    {
       "label": "Project Group 1",
       "photo": "group-1.jpg",
       "alt": "TCRG Project Group 1, Fall 2026, in suits on a brick staircase",
@@ -260,12 +254,6 @@
       "photo": "group-2.jpg",
       "alt": "TCRG Project Group 2, Fall 2026, in suits on a brick staircase",
       "focus": "50% 45%"
-    },
-    {
-      "label": "New analyst class",
-      "photo": "new-analyst-class.jpg",
-      "alt": "The Fall 2026 TCRG new analyst class in suits on a brick staircase",
-      "focus": "50% 45%"
     }
   ],
   "roles": {
@@ -274,6 +262,6 @@
     "researchLeads": "Guide analysts' work each week and shape their findings into slides.",
     "analysts": "Research the week's questions and build slides with their Research Leads."
   },
-  "_groupPhotosNote": "Group photos on About (4:5, EditorialImage). Put the original in source/group-photos/, run node scripts/grade-photos.mjs (writes the graded copy to src/assets/group-photos/), then set photo to its file name. Never name a client in the label, file name or alt (no client-to-people mapping). While photo is \"\", a framed, labeled slot shows.",
-  "groupPhotosIntro": "The board, both project groups and the new analyst class."
+  "_groupPhotosNote": "Group photos on About (4:5, EditorialImage). Put the original in source/group-photos/, run node scripts/grade-photos.mjs (writes a resized colour copy; grayscale with colour on hover is CSS to src/assets/group-photos/), then set photo to its file name. Never name a client in the label, file name or alt (no client-to-people mapping). While photo is \"\", a framed, labeled slot shows.",
+  "groupPhotosIntro": "Both Fall 2026 project groups."
 }

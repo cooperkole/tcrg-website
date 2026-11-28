@@ -1,7 +1,7 @@
 # TCRG website: progress
 
 ## Status
-Current step: 14b done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14c.
+Current step: 14c done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14d.
 Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not connected, see DEPLOY.md)   Repo: https://github.com/cooperkole/tcrg-website (public)
 
 ## Steps
@@ -23,7 +23,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 15 (2026-11-27): grayscale headshots with color on hover, team counts beside AUM, Member Placement copy, BCG in featured placements, chemicals summary
 - [x] Step 14a (v3, 2026-11-28): Image system: EditorialImage, sharp grade, hard edges, 3:2 / 4:5, caption (no credits, Cooper 2026-11-28), clip wipe. Also done early: Lower Manhattan deleted; Ballou beside the origin timeline; group photos in (see Step 14a notes)
 - [x] Step 14b (v3, 2026-11-28): Composites: Custom House composite band (scrim, expert-call count + as-of date, delete tint block), Work split hero (Rowes Wharf 4:5 right; now a capped 3:2 inset under the lede). Already done in 14a: Lower Manhattan removed, Ballou two-column, group photos
-- [ ] Step 14c (v3): Home restructure (investors first): work + deck stack, statement + rail, headshot mosaic + grouped placements. Stats band per Cooper 2026-11-28: keep "Active projects 2"; drop PL/RL counts, show "20+ analysts"; add "72 pages, average deck length" and "15+ projects completed"
+- [x] Step 14c (v3, 2026-11-28): Home restructure (investors first): work + deck stack, statement + rail, headshot mosaic + placement strip; stats band (20+ analysts, 15+ projects completed, 72-page average deck; no PL/RL counts). Also (Cooper): About group photos = Project Groups 1 + 2 only, grayscale with colour on hover; "Our story" section removed, origin line moved under the About lede
 - [ ] Step 14d (v3): Pacing (reveals 400-500ms at ~85%, >=0.6 start opacity, padding cut ~1/3, no 3 template sections in a row)
 - [ ] Step 14e (v3): QA (V2 Step 13 + 1440/390 screenshots, grade contact sheet, confidentiality grep, Lighthouse mobile >= 90)
 
@@ -38,6 +38,8 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - E-board (2026-11-26): Fares Danial (President), Luka Souza (Head of Research; staffing sheet says VP, Cooper said Head of Research), Cooper Kolehmainen (Head of Operations). Treasurer + Marketing removed from site. E-board also serves as Senior Advisors. Bios still placeholders
 - Senior Advisors (2026-11-26): upperclassmen with 3+ projects; Monish Aswani + Henry Pan = RG Academy Heads; Poorna Chakraborty, Jonathan Trinh, Max Nielsen. RG Academy block on About. Bruno dropped
 - Founders section (Mathis Weber, Otto Laakso) goes below all current staffing on About
+- Stats band (2026-11-28, supersedes the team-count part below): AUM, 20+ Analysts, Active projects 2, 15+ Projects completed, 72 Pages average deck length, Expert calls; order = stats.json array. No PL/RL counts on the band (teamSize still feeds About counts)
+- About (2026-11-28): no "Our story" section (Ballou image + origin stepper gone from the site; photos.ballouHall and timelines.origin kept in data, unused); site.origin is a second lede paragraph in the page head. Group photos: Project Group 1 + 2 only (board + new analyst class removed; originals still in HEADSHOTS/), kept in colour by grade-photos.mjs, CSS grayscale with colour on hover/focus (.ed-img-hover-color), 2 across
 - Stats (Fall 2026, updated 2026-11-26): 4 PLs, 4 RLs, 20 Analysts (one group, no separate new class; each member card shows "Joined <semester>" from team.json joined); "Active projects" 2; "Expert calls as of <visitor's today>" 17 (date set client-side in StatsBand); "Cumulative AUM of clients served"; total projects = 2/semester x X years (X TBD)
 - Member project codes (P3TR / Bain Cap) stored in team.json "project" but NOT rendered (no client-to-people mapping)
 - Clients: home shows a right-to-left logo marquee (ClientRoster.astro; official SVG logos from each client's site in src/assets/clients/, fetched 2026-11-26, grayscale, sized by aspect ratio; anonymous fund as footnote). Mercer added 2026-11-26, status assumed past; not in AUM total (no public figure found)
@@ -57,10 +59,8 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [ ] Clients given a heads-up that their logos are on the site
 - [ ] Spring 2027 exact recruiting dates + status
 - [ ] Coffee-chat Google Form URL (Join block hidden until set); application URL (src/data/recruiting.json links)
-- [ ] Total projects completed (years X) (stats.json; hidden while TBD)
 - [ ] Placements: no entrepreneurship entries, so intro names banking/consulting/investing only
 - [ ] Chemicals scope text (placeholder until supplied)
-- [ ] Group 1 + Group 2 project-group photos for About (put files in src/assets/group-photos/, set team.json groupPhotos[].photo; labeled placeholders show until set)
 - [ ] PDF download of sample deck? (default: no; none shipped. If added, strip metadata first: PDF Author field = a member's name)
 - [ ] Testimonial (hidden until supplied)
 - [ ] Official Tufts campus photos (ask Tufts Communications): only Ballou Hall (Commons, snowy phone shot) in use; Tisch roof + Boston-from-hilltop have no usable image
@@ -127,6 +127,13 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - Home Custom House band = composite (src/components/PhotoBand.astro): hard edges, one left navy -> transparent scrim (stronger, still left-anchored, below 700px), eyebrow + line from site.json photoStatement, plus the expert-call figure from stats.json expertCalls (same source as StatsBand) with the visitor's "as of" date. Number counts up ([data-countup] added to the stats count-up selector). Old flat full-frame scrim and the size/overlay variants removed
 - Work hero = .page-head-split: eyebrow/h1/lede left (7fr), Rowes Wharf 4:5 EditorialImage right (5fr) >=900px; stacks under the text below (max 28rem wide). No detached strip, no empty space under the hero
 - Checked 1440 + 390 in the browser pane (home band, Work hero); build 0 warnings; no console errors
+
+## Step 14c notes (2026-11-28)
+- Home order: hero, stats, clients, selected work + deck stack, what we do (statement + rail), how it works, Custom House composite, members (mosaic + placement strip), testimonials (hidden while empty), CTA. Old standalone statement band and three-column pillars removed from home
+- Selected work: Climate A&R + Data Centers cards (Chemicals filtered out on home only); deck stack = slides 1, 4, 13, 34, 49 from public/decks/climate-ar/view (slide 1 on top), links to /work/?slide=1#deck. CSS default = fanned (--fan: 1), so reduced motion gets a static stack; motion.ts scrubs --fan 0.12 -> 1
+- Members mosaic: e-board + all members from team.json (deduped, TBD skipped), alt = name, no visible names, monogram tiles in the grid, lazy-loaded 200x250, grayscale -> colour on hover. 6 across at 390px
+- Placements: featured 9 grouped Banking/Consulting/Investing in a native horizontal-scroll strip (.hstrip, no pin: Cooper wanted no pinned scroll)
+- Checked 1440 + 390 in the browser pane; build 0 warnings; no console errors
 
 ## Archive
 - Steps 0-7 (2026-11-25): plan, Astro 7 repo, content, pages, design system, Commons photography, SEO (canonical/OG/JSON-LD/sitemap), GitHub Pages deploy (preview at /tcrg-website/). Cooper does DNS per DEPLOY.md; Wix untouched

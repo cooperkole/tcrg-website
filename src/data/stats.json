@@ -1,5 +1,5 @@
 {
-  "_note": "Headline numbers. Cumulative client AUM is computed in src/data/aum.ts (with sources); don't type it here. Entries with \"value\": \"TBD\" are hidden on the site until filled in. Expert calls show \"as of\" the visitor's current date (set in the browser).",
+  "_note": "Headline numbers. Cumulative client AUM is computed in src/data/aum.ts (with sources); don't type it here. Entries with \"value\": \"TBD\" are hidden on the site until filled in. Expert calls show \"as of\" the visitor's current date (set in the browser). Home stats band order = this array (Cooper 2026-11-28: no PL/RL counts on the band; teamSize still feeds About).",
   "asOf": "2026-11-25",
   "semester": "Fall 2026",
   "stats": [
@@ -9,21 +9,30 @@
       "label": "Cumulative AUM of clients served"
     },
     {
+      "id": "analysts",
+      "value": "20+",
+      "label": "Analysts"
+    },
+    {
       "id": "currentProjects",
       "value": "2",
       "label": "Active projects"
+    },
+    {
+      "id": "projectsCompleted",
+      "value": "15+",
+      "label": "Projects completed"
+    },
+    {
+      "id": "avgDeckLength",
+      "value": "72",
+      "label": "Pages, average deck length"
     },
     {
       "id": "expertCalls",
       "value": "17",
       "label": "Expert calls as of",
       "dynamicDate": true
-    },
-    {
-      "id": "projectsCompleted",
-      "value": "TBD",
-      "label": "Projects completed",
-      "_formula": "2 per semester x number of years (years TBD)"
     }
   ],
   "teamSize": [

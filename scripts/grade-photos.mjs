@@ -4,7 +4,7 @@
 //
 // The grade: partial desaturation, then a duotone mapped from luminance (Ink #0E1A2B in the
 // shadows, Ivory #F7F4EE in the highlights) mixed over the photo. "place" photos take the
-// full grade; "people" photos take a lighter one so skin stays natural. Same curve for all,
+// full grade; "people" (group) photos stay in colour (CSS grayscale, colour on hover). Same curve for every place photo,
 // so the set reads as one.
 //
 // Run: node scripts/grade-photos.mjs   (re-run after adding or replacing a source photo)
@@ -21,7 +21,9 @@ const HIGHLIGHT = [0xf7, 0xf4, 0xee]; // Ivory
 const STRENGTH = {
   // keep: copied untouched (the home hero keeps its own v2 treatment)
   place: { mix: 0.62, sat: 0.35, maxWidth: 2400 },
-  people: { mix: 0.28, sat: 0.7, maxWidth: 2400 },
+  // people (group photos): kept in full colour, only resized. The site shows them in
+  // grayscale with CSS and brings the colour back on hover (Cooper, 2026-11-28), like headshots.
+  people: { color: true, maxWidth: 2400 },
 };
 
 // File name -> treatment. Anything not listed in source/photos/ gets "place".
@@ -46,7 +48,12 @@ function duotone(l) {
   return [0, 1, 2].map((i) => lerp(MID[i], HIGHLIGHT[i], u));
 }
 
-async function grade(input, output, { mix, sat, maxWidth }) {
+async function grade(input, output, { mix, sat, maxWidth, color }) {
+  if (color) {
+    const info = await sharp(input).rotate().resize({ width: maxWidth, withoutEnlargement: true })
+      .toColourspace('srgb').jpeg({ quality: 86, mozjpeg: true }).toFile(output);
+    return `${info.width}x${info.height}`;
+  }
   const { data, info } = await sharp(input)
     .rotate()
     .resize({ width: maxWidth, withoutEnlargement: true })

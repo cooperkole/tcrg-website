@@ -2,10 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PersonCard from '../components/PersonCard.astro';
 import EditorialImage from '../components/EditorialImage.astro';
-import { photos } from '../data/photos';
 import site from '../data/site.json';
-import timelines from '../data/timelines.json';
-import Stepper from '../components/Stepper.astro';
 import team from '../data/team.json';
 import advisorData from '../data/advisors.json';
 import stats from '../data/stats.json';
@@ -26,8 +23,9 @@ const paths = [
   { key: 'consulting', label: 'Consulting' },
   { key: 'investing', label: 'Investing' },
 ];
-// Group photos (board, project groups, new analyst class), graded by scripts/grade-photos.mjs
-// from source/group-photos/; a framed, labeled slot shows until a photo is set.
+// Group photos (Project Groups 1 and 2; Cooper 2026-11-28), resized in colour by
+// scripts/grade-photos.mjs; grayscale with colour on hover (CSS .ed-img-hover-color).
+// A framed, labeled slot shows until a photo is set.
 const groupPhotos = team.groupPhotos;
 ---
 <Base title="About | Tufts Capital Research Group" description="The people behind Tufts Capital Research Group: leadership, senior advisors, members and where they go.">
@@ -36,17 +34,7 @@ const groupPhotos = team.groupPhotos;
       <p class="eyebrow">About</p>
       <h1 transition:name="page-title">A student-run research group at Tufts</h1>
       <p class="lede">{site.summary}</p>
-    </div>
-  </section>
-
-  <section class="section" id="story">
-    <div class="container media-split">
-      <div>
-        <h2>Our story</h2>
-        <p>{site.origin}</p>
-        <Stepper items={timelines.origin} numbered={false} class="stepper-origin" />
-      </div>
-      <EditorialImage src={photos.ballouHall.src} alt={photos.ballouHall.alt} file={photos.ballouHall.file} focus={photos.ballouHall.focus} caption={photos.ballouHall.caption} sizes="(min-width: 900px) 40vw, 100vw" />
+      <p class="lede">{site.origin}</p>
     </div>
   </section>
 
@@ -99,7 +87,7 @@ const groupPhotos = team.groupPhotos;
           {groupPhotos.map((g) => {
             const img = g.photo ? groupImages[`../assets/group-photos/${g.photo}`]?.default : undefined;
             return img
-              ? <EditorialImage src={img} alt={g.alt} file={`group-photos/${g.photo}`} ratio="4:5" focus={g.focus || '50% 40%'} caption={g.label} sizes="(min-width: 1000px) 25vw, (min-width: 480px) 50vw, 100vw" />
+              ? <EditorialImage src={img} alt={g.alt} file={`group-photos/${g.photo}`} ratio="4:5" focus={g.focus || '50% 40%'} caption={g.label} class="ed-img-hover-color" sizes="(min-width: 1000px) 34rem, (min-width: 480px) 50vw, 100vw" />
               : (
                 <figure class="group-photo-slot">
                   <div class="slot" role="img" aria-label={`Placeholder for the ${g.label} photo`}><span>{g.label} photo to come</span></div>
