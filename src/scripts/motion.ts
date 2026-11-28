@@ -135,12 +135,13 @@ function init() {
     // ---- Statement band: words fill in as it passes ----
     document.querySelectorAll<HTMLElement>('[data-statement]').forEach((el) => {
       // aria 'none': the words stay real text (aria-label is not allowed on <p>).
-      // Start at 0.47 so even unfilled words keep 3:1 contrast (large text).
+      // Start at 0.6 (Step 14d floor; also keeps 3:1 contrast). Finishes by the time the
+      // statement's bottom reaches the bottom of the viewport (fully in view = fully filled).
       SplitText.create(el, {
         type: 'words', autoSplit: true, aria: 'none',
-        onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.47 }, {
+        onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.6 }, {
           opacity: 1, stagger: 0.08, ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: 0.6 },
+          scrollTrigger: { trigger: el, start: 'top 95%', end: 'bottom bottom', scrub: true },
         }),
       });
     });
@@ -298,7 +299,7 @@ function init() {
       el.style.removeProperty('--fill');
     }));
 
-    // ---- Reveals: short, staggered, early ----
+    // ---- Reveals: short, staggered, early (Step 14d) ----
     const groups = '.pillars, .mosaic, .people, .placements, .work-cards, .process-mini, .placement-teaser, .ctas, .split, .faq';
     document.querySelectorAll<HTMLElement>('main section:not(.hero):not(.statement-band) > .container').forEach((box) => {
       if (!belowFold(box)) return;
@@ -315,16 +316,27 @@ function init() {
       }
       reveal(items, box);
     });
+    // Step 14d pacing: each item fires on its own at 85% of the viewport, 450ms, 70ms
+    // stagger within a batch (capped at 350ms total), from 0.6 opacity + 14px (never from 0). Items entering together
+    // are batched, so nothing is still mid-fade once it is fully in view.
     function reveal(items: ArrayLike<Element>, trigger: Element) {
-      if (!items.length || !belowFold(trigger)) return;
+      const below = [...items].filter((el) => belowFold(el));
+      if (!below.length || !belowFold(trigger)) return;
       // opacity, not autoAlpha: visibility:hidden would drop not-yet-revealed
       // content from the accessibility tree (screen readers, heading navigation).
-      gsap.from(items, {
-        opacity: 0, y: 18, duration: 0.5, ease: 'power2.out',
-        stagger: { each: 0.06, amount: Math.min(0.5, items.length * 0.06) },
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger, start: 'top 92%', once: true },
+      gsap.set(below, { opacity: 0.6, y: 14 });
+      ScrollTrigger.batch(below, {
+        // 85% of the viewport, or as soon as a short item is wholly on screen if that is earlier
+        // (an item low on screen must not sit at 0.6 while fully in view).
+        start: (self: ScrollTrigger) => `top ${Math.max(85, 100 - ((self.trigger as HTMLElement).offsetHeight / window.innerHeight) * 100)}%`,
+        once: true,
+        onEnter: (batch) => gsap.to(batch, {
+          opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true,
+          stagger: { amount: Math.min(0.35, (batch.length - 1) * 0.07) }, // big grids (mosaic) stay quick
+          clearProps: 'transform,opacity',
+        }),
       });
+      undo.push(() => gsap.set(below, { clearProps: 'transform,opacity' }));
     }
 
     // ---- Magnetic CTAs ----

@@ -1,7 +1,7 @@
 # TCRG website: progress
 
 ## Status
-Current step: 14c done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14d.
+Current step: 14d done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14e.
 Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not connected, see DEPLOY.md)   Repo: https://github.com/cooperkole/tcrg-website (public)
 
 ## Steps
@@ -24,7 +24,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 14a (v3, 2026-11-28): Image system: EditorialImage, sharp grade, hard edges, 3:2 / 4:5, caption (no credits, Cooper 2026-11-28), clip wipe. Also done early: Lower Manhattan deleted; Ballou beside the origin timeline; group photos in (see Step 14a notes)
 - [x] Step 14b (v3, 2026-11-28): Composites: Custom House composite band (scrim, expert-call count + as-of date, delete tint block), Work split hero (Rowes Wharf 4:5 right; now a capped 3:2 inset under the lede). Already done in 14a: Lower Manhattan removed, Ballou two-column, group photos
 - [x] Step 14c (v3, 2026-11-28): Home restructure (investors first): work + deck stack, statement + rail, headshot mosaic + placement strip; stats band (20+ analysts, 15+ projects completed, 72-page average deck; no PL/RL counts). Also (Cooper): About group photos = Project Groups 1 + 2 only, grayscale with colour on hover; "Our story" section removed, origin line moved under the About lede
-- [ ] Step 14d (v3): Pacing (reveals 400-500ms at ~85%, >=0.6 start opacity, padding cut ~1/3, no 3 template sections in a row)
+- [x] Step 14d (v3, 2026-11-28): Pacing: reveals 450ms from 0.6 opacity + 14px, per item at 85% (earlier for short items), 70ms stagger capped at 350ms; statement fill done when fully in view; section padding ~1/3 less (100px desktop); About Leadership = side heading so Leadership/Advisors/Members are not 3 identical sections
 - [ ] Step 14e (v3): QA (V2 Step 13 + 1440/390 screenshots, grade contact sheet, confidentiality grep, Lighthouse mobile >= 90)
 
 ## Decisions (approved by Cooper)
@@ -134,6 +134,12 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - Members mosaic: e-board + all members from team.json (deduped, TBD skipped), alt = name, no visible names, monogram tiles in the grid, lazy-loaded 200x250, grayscale -> colour on hover. 6 across at 390px
 - Placements: featured 9 grouped Banking/Consulting/Investing in a native horizontal-scroll strip (.hstrip, no pin: Cooper wanted no pinned scroll)
 - Checked 1440 + 390 in the browser pane; build 0 warnings; no console errors
+
+## Step 14d notes (2026-11-28)
+- Reveals (src/scripts/motion.ts reveal()): ScrollTrigger.batch per item, start = top at max(85%, 100% - item height) so an item never sits dimmed while wholly on screen; from opacity 0.6 + y 14 to 1, 0.45s power2.out, stagger amount min(0.35s, (n-1) x 70ms). Never from 0. Statement word fill starts at 0.6, scrubbed (no lag) from top 95% to bottom bottom
+- Padding: --section clamp(3.25rem, 7vw, 6.25rem) (was max 8.5rem); page-head max 6.25rem/4rem (was 9/6); statement-band max 6.5rem (was 9.5); stats-band max 3.5rem (was 5)
+- Template audit: Home, Work, Join have no 3 same-layout sections in a row. About had Leadership/Advisors/Members as heading-over-grid x3: Leadership now .lead-split (heading left 3fr, 3 cards right 9fr, >=1000px)
+- Checked: build 0 warnings; no console errors; About 1440 + 390. Scroll-timing test needs the browser pane visible (hidden pane throttles rAF, so readings were unreliable): redo the "nothing mid-fade when fully in view" check in 14e QA with the pane shown
 
 ## Archive
 - Steps 0-7 (2026-11-25): plan, Astro 7 repo, content, pages, design system, Commons photography, SEO (canonical/OG/JSON-LD/sitemap), GitHub Pages deploy (preview at /tcrg-website/). Cooper does DNS per DEPLOY.md; Wix untouched

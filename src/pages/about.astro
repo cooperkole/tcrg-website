@@ -39,10 +39,12 @@ const groupPhotos = team.groupPhotos;
   </section>
 
   <section class="section section-alt" id="leadership">
-    <div class="container">
-      <h2>Leadership</h2>
-      <p class="section-sub">{team.semester} executive board</p>
-      <div class="people">
+    <div class="container lead-split">
+      <div>
+        <h2>Leadership</h2>
+        <p class="section-sub">{team.semester} executive board</p>
+      </div>
+      <div class="people people-3">
         {team.eboard.map((p) => <PersonCard {...p} />)}
       </div>
     </div>

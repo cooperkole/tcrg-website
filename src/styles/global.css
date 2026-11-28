@@ -32,7 +32,7 @@
   --max: 78rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --gap: clamp(1.25rem, 2.5vw, 2rem);
-  --section: clamp(4.5rem, 10vw, 8.5rem);
+  --section: clamp(3.25rem, 7vw, 6.25rem); /* Step 14d: ~1/3 less (was max 8.5rem); 100px desktop */
   --header-h: 5rem;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -159,7 +159,7 @@ a:hover { color: var(--ink); }
 .section-dark a:not(.button) { color: var(--ivory); }
 .section-dark h2 { color: var(--ivory); }
 
-.page-head { padding-block: clamp(4.5rem, 12vw, 9rem) clamp(3.5rem, 8vw, 6rem); border-bottom: 1px solid var(--hairline); }
+.page-head { padding-block: clamp(3.5rem, 8vw, 6.25rem) clamp(2.5rem, 5.5vw, 4rem); border-bottom: 1px solid var(--hairline); }
 .page-head h1 { max-width: 18ch; margin-bottom: 1.75rem; }
 .page-head + .section { border-top: 0; }
 /* Bands are hard-edged (Step 14a): no hairline needed against them. */
@@ -243,13 +243,13 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 900px) { .media-split > .ed-img { position: sticky; top: 7rem; } }
 
 /* ---------- Statement band (home) ---------- */
-.statement-band { padding-block: clamp(4.5rem, 12vw, 9.5rem); border-bottom: 1px solid var(--hairline); }
+.statement-band { padding-block: clamp(3.5rem, 8.5vw, 6.5rem); border-bottom: 1px solid var(--hairline); }
 .statement { margin: 0; max-width: 24ch; font-family: var(--font-display); font-size: clamp(2.1rem, 1.2rem + 3.8vw, 4.6rem); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; }
 .statement-band + .section { border-top: 0; }
 .photo-band + .section { border-top: 0; }
 
 /* ---------- Stats ---------- */
-.stats-band { padding-block: clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--hairline); }
+.stats-band { padding-block: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--hairline); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 0; }
 .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 0 1.5rem 0 0; }
 .stat + .stat { border-left: 1px solid var(--hairline); padding-left: 1.5rem; }
@@ -475,6 +475,11 @@ html.deck-lock { overflow: hidden; }
 .group-photo-slot .slot { display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--candle-white); border: 1px solid var(--hairline); outline: 1px solid var(--hairline); outline-offset: -.75rem; }
 .group-photo-slot .slot span { font-size: var(--step--1); font-weight: 550; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
 .count { color: var(--text-2); font-family: var(--font-body); font-size: .9rem; font-weight: 400; letter-spacing: 0; }
+
+/* About, Leadership (Step 14d): heading beside the cards, so Leadership / Advisors / Members
+   are not three identical heading-over-grid sections in a row. */
+.lead-split { display: grid; gap: clamp(1rem, 3vw, 2rem) var(--gap); }
+@media (min-width: 1000px) { .lead-split { grid-template-columns: 3fr 9fr; align-items: start; gap: clamp(3rem, 6vw, 6rem); } .lead-split .people { margin-top: 0; } .people-3 { grid-template-columns: repeat(3, 1fr); } }
 
 /* About: group photos in grayscale, colour back on hover/focus (like headshots) */
 .ed-img-hover-color .ed-img-frame img { filter: grayscale(1); transition: filter .5s var(--ease); }
