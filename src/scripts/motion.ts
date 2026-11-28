@@ -155,6 +155,28 @@ function init() {
       });
     });
 
+    // ---- Editorial images (Step 14a): scroll-linked clip wipe + small in-frame parallax ----
+    // The frame opens from a slight inset to its full edges as it scrolls in (finished by
+    // the time its top reaches 60% of the viewport, so nothing is still clipped once the
+    // reader is looking at it). The photo drifts at most 4% each way inside the frame
+    // (scale 1.08 covers it). No opacity: the image is never faded from 0.
+    document.querySelectorAll<HTMLElement>('[data-ed-img] .ed-img-frame').forEach((frame) => {
+      const pic = frame.querySelector('picture');
+      if (belowFold(frame)) {
+        gsap.fromTo(frame, { clipPath: 'inset(9% 7% 9% 7%)' }, {
+          clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out',
+          scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 60%', scrub: 0.4 },
+        });
+      }
+      if (pic) {
+        gsap.fromTo(pic, { yPercent: -4, scale: 1.08 }, {
+          yPercent: 4, scale: 1.08, ease: 'none',
+          scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      }
+    });
+    undo.push(() => document.querySelectorAll<HTMLElement>('[data-ed-img] .ed-img-frame, [data-ed-img] picture').forEach((el) => gsap.set(el, { clearProps: 'all' })));
+
     // ---- Placements: pinned horizontal scroll on wide screens ----
     if (wide) {
       document.querySelectorAll<HTMLElement>('[data-hstrip]').forEach((strip) => {
@@ -272,6 +294,11 @@ function init() {
       const items: Element[] = [];
       for (const child of box.children) {
         if (child.matches('[data-tl]')) continue; // timelines animate themselves
+        if (child.matches('[data-ed-img]')) continue; // images use the clip wipe, never a fade
+        if (child.querySelector('[data-ed-img]')) { // e.g. .group-photos: reveal only the non-image parts
+          items.push(...[...child.children].filter((c) => !c.matches('[data-ed-img]')));
+          continue;
+        }
         if (child.matches(groups)) items.push(...child.children);
         else items.push(child);
       }

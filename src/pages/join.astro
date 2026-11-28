@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import recruiting from '../data/recruiting.json';
-import PhotoBand from '../components/PhotoBand.astro';
-import { photos } from '../data/photos';
+import EditorialImage from '../components/EditorialImage.astro';
+import { photos, creditFor } from '../data/photos';
 import timelines from '../data/timelines.json';
 import Stepper from '../components/Stepper.astro';
 import WeekTrack from '../components/WeekTrack.astro';
@@ -47,12 +47,13 @@ const details = [
     </div>
   </section>
 
-  <PhotoBand photo={photos.beaconHill} above="alt" />
-
   <section class="section" id="timeline">
-    <div class="container">
-      <h2>Recruiting timeline</h2>
-      <Stepper items={timelines.recruiting.map((t) => ({ title: t.title, label: fmt(t.date) || undefined }))} />
+    <div class="container media-split">
+      <div>
+        <h2>Recruiting timeline</h2>
+        <Stepper items={timelines.recruiting.map((t) => ({ title: t.title, label: fmt(t.date) || undefined }))} />
+      </div>
+      <EditorialImage src={photos.beaconHill.src} alt={photos.beaconHill.alt} file={photos.beaconHill.file} focus={photos.beaconHill.focus} caption={photos.beaconHill.caption} credit={creditFor(photos.beaconHill)} ratio="4:5" sizes="(min-width: 900px) 34vw, 100vw" />
     </div>
   </section>
 

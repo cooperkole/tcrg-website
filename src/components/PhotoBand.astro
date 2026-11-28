@@ -1,29 +1,19 @@
 ---
-// Full-bleed photograph between sections. The image fades into the sections around it
-// (CSS mask), so `above` / `below` name those sections' backgrounds: the band paints a
-// gradient between them behind the faded edges. fade: which edges fade. size: band height.
-// Optional overlay (eyebrow + text) turns it into a full-bleed statement over the image.
-// No on-image credit: the photographers gave consent without one (Cooper, 2026-11-26).
+// Full-bleed photograph with overlaid text: the home Custom House composite only
+// (Step 14b reworks it). Hard edges since Step 14a: no masks or fades. Every other photo
+// uses EditorialImage (inset, captioned). Optional overlay = eyebrow + statement.
 import { Picture } from 'astro:assets';
 import type { Photo } from '../data/photos';
-type Bg = 'ivory' | 'alt';
 interface Props {
   photo: Photo;
   eyebrow?: string;
   text?: string;
-  fade?: 'both' | 'top' | 'none';
   size?: 'default' | 'short' | 'thin';
-  above?: Bg;
-  below?: Bg;
 }
-const { photo, eyebrow, text, fade = 'both', size = 'default', above = 'ivory', below = 'ivory' } = Astro.props;
+const { photo, eyebrow, text, size = 'default' } = Astro.props;
 const overlay = Boolean(text);
-const bg = (b: Bg) => (b === 'alt' ? 'var(--candle-white)' : 'var(--ivory)');
 ---
-<figure
-  class:list={['photo-band', `photo-band-${size}`, { 'photo-band-overlay': overlay, [`photo-band-fade-${fade}`]: fade !== 'none' }]}
-  style={`--band-above: ${bg(above)}; --band-below: ${bg(below)}`}
->
+<figure class:list={['photo-band', `photo-band-${size}`, { 'photo-band-overlay': overlay }]}>
   <div class="photo-band-frame">
     <Picture
       src={photo.src}

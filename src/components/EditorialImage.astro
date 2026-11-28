@@ -1,0 +1,53 @@
+---
+// The one image treatment for every editorial photo (Step 14a, docs/BRIEF-V3.md).
+// Inset on the grid (never full-bleed), hard edges, 3:2 landscape or 4:5 portrait,
+// object-fit cover on an explicit focal point, blur-up LQIP under AVIF/WebP srcset.
+// Caption: hairline rule, small-caps caption left, credit right (smaller, same line).
+// Photos arrive already graded into the palette (scripts/grade-photos.mjs).
+// Motion (src/scripts/motion.ts, [data-ed-img]): scroll-linked clip-path inset wipe plus
+// a small in-frame parallax; static under prefers-reduced-motion (motion chunk not loaded).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { lqip } from '../lib/lqip';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Path inside src/assets/ (or a name inside src/assets/photos/) for the blur-up. */
+  file: string;
+  ratio?: '3:2' | '4:5';
+  /** Focal point as CSS object-position, e.g. "50% 40%". */
+  focus?: string;
+  caption?: string;
+  credit?: string;
+  sizes?: string;
+  class?: string;
+}
+const {
+  src, alt, file, ratio = '3:2', focus = '50% 50%', caption, credit,
+  sizes = '(min-width: 1200px) 760px, 100vw', class: cls,
+} = Astro.props;
+const placeholder = await lqip(file);
+const shape = ratio === '4:5' ? 'portrait' : 'landscape';
+---
+<figure class:list={['ed-img', `ed-img-${shape}`, cls]} data-ed-img>
+  <div class="ed-img-frame" data-focus={focus} style={`--focus: ${focus}`}>
+    <div class="ed-img-lqip" aria-hidden="true" style={`background-image:url(${placeholder})`}></div>
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      widths={[480, 720, 960, 1280, 1600]}
+      quality={60}
+      sizes={sizes}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  {(caption || credit) && (
+    <figcaption class="ed-img-cap">
+      {caption && <span class="ed-img-caption">{caption}</span>}
+      {credit && <span class="ed-img-credit">{credit}</span>}
+    </figcaption>
+  )}
+</figure>

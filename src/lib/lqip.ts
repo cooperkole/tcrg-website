@@ -5,11 +5,11 @@ import path from 'node:path';
 
 const cache = new Map<string, string>();
 
-/** file = name inside src/assets/photos/ */
+/** file = name inside src/assets/photos/, or a path inside src/assets/ (e.g. group-photos/board.jpg) */
 export async function lqip(file: string): Promise<string> {
   const hit = cache.get(file);
   if (hit) return hit;
-  const buf = await sharp(path.join(process.cwd(), 'src/assets/photos', file))
+  const buf = await sharp(path.join(process.cwd(), 'src/assets', file.includes('/') ? file : `photos/${file}`))
     .resize(32)
     .blur(1.2)
     .webp({ quality: 50 })
