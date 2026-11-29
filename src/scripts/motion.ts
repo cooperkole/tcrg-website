@@ -204,6 +204,74 @@ function init() {
     });
     undo.push(() => document.querySelectorAll<HTMLElement>('[data-ed-img] .ed-img-frame, [data-ed-img] picture').forEach((el) => gsap.set(el, { clearProps: 'all' })));
 
+    // ---- Deck contents: the deck pins, only the section list scrolls (Cooper 2026-11-29) ----
+    // When the bottom of the contents window reaches the bottom of the screen, the whole deck
+    // (slideshow, thumbnails, "About this deck") holds still while page scroll moves the list
+    // up inside its window; its top edge fades, so items slide under the slideshow (desktop)
+    // or "About this deck" (phone). Unpins once the last section is in view.
+    document.querySelectorAll<HTMLElement>('[data-toc-window]').forEach((win) => {
+      const deck = win.closest<HTMLElement>('[data-deck]');
+      const list = win.querySelector<HTMLElement>('.deck-sections');
+      if (!deck || !list) return;
+      const size = () => {
+        win.classList.remove('is-toc-pinned');
+        const full = list.offsetHeight;
+        // Desktop: About sits beside the list. Phone: About is above it and must stay fully
+        // visible under the header while pinned, so the window takes the room left below it.
+        let h = window.innerHeight * 0.5;
+        if (!wide) {
+          const about = win.previousElementSibling as HTMLElement | null;
+          const header = document.querySelector<HTMLElement>('.site-header, header')?.offsetHeight ?? 64;
+          const gap = parseFloat(getComputedStyle(win.parentElement!).rowGap) || 32;
+          h = window.innerHeight - 24 - header - 16 - (about ? about.offsetHeight + gap : 0);
+          h = Math.max(window.innerHeight * 0.28, h);
+        }
+        h = Math.round(Math.min(full, h));
+        win.style.setProperty('--toc-h', `${h}px`);
+        win.classList.add('is-toc-pinned');
+        return full - h;
+      };
+      let dist = size();
+      if (dist < 40) { win.classList.remove('is-toc-pinned'); return; }
+      const onRefreshInit = () => { dist = size(); };
+      ScrollTrigger.addEventListener('refreshInit', onRefreshInit);
+      const fade = (p: number) => win.style.setProperty('--toc-fade', `${Math.min(1, p * 10) * 4}rem`);
+      const tween = gsap.to(list, {
+        y: () => -dist,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: win,
+          start: 'bottom bottom-=24',
+          end: () => `+=${dist}`,
+          pin: deck,
+          refreshPriority: -1, // after the process pin above it, which shifts where this starts
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => fade(self.progress),
+          onRefresh: (self) => fade(self.progress),
+        },
+      });
+      // Tabbing to a section link hidden in the window: scroll the page to where that link shows
+      // (the window itself never scrolls; undo any scrollTop the browser applies on focus).
+      const onFocus = (e: FocusEvent) => {
+        const st = tween.scrollTrigger;
+        const li = (e.target as Element).closest('li');
+        if (!st || !li) return;
+        win.scrollTop = 0;
+        const at = Math.min(dist, Math.max(0, li.offsetTop - win.clientHeight / 3));
+        lenis.scrollTo(st.start + at, { immediate: true, force: true });
+      };
+      list.addEventListener('focusin', onFocus);
+      undo.push(() => {
+        ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
+        list.removeEventListener('focusin', onFocus);
+        win.classList.remove('is-toc-pinned');
+        win.style.removeProperty('--toc-h');
+        win.style.removeProperty('--toc-fade');
+      });
+    });
+
     // ---- Placements: pinned horizontal scroll on wide screens ----
     if (wide) {
       document.querySelectorAll<HTMLElement>('[data-hstrip]').forEach((strip) => {

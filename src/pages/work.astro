@@ -23,7 +23,12 @@ const team = stats.projectTeam;
         <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
         <p class="lede">{site.whatWeDo}</p>
       </div>
-      <EditorialImage src={photos.rowesWharf.src} alt={photos.rowesWharf.alt} file={photos.rowesWharf.file} ratio="4:5" focus={photos.rowesWharf.focus} caption={photos.rowesWharf.caption} sizes="(min-width: 900px) 34vw, (min-width: 480px) 28rem, 100vw" />
+      {/* Industries like those of past projects (sectors only, never a client). Rowes Wharf kept in photos.ts, unused. */}
+      <div class="industry-collage">
+        {[photos.industryDataCenter, photos.industryWildfire, photos.industryWind, photos.industryChemicals].map((p) => (
+          <EditorialImage src={p.src} alt={p.alt} file={p.file} ratio="3:2" focus={p.focus} caption={p.caption} sizes="(min-width: 900px) 17vw, 46vw" />
+        ))}
+      </div>
     </div>
   </section>
 

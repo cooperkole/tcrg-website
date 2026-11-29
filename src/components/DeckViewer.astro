@@ -64,6 +64,9 @@ const slides = Array.from({ length: deck.pages }, (_, i) => i + 1);
       <p>{deck.summary}</p>
       <p class="muted">Delivered {deck.date}. Client details are redacted.</p>
     </div>
+    {/* Window for the contents list: with motion, the deck pins and only this list scrolls,
+        fading at its top edge (motion.ts tocPin). Without motion it is a plain list. */}
+    <div class="deck-sections-window" data-toc-window>
     <ol class="deck-sections" aria-label="Deck sections">
       {deck.sections.map((s) => (
         <li>
@@ -72,6 +75,7 @@ const slides = Array.from({ length: deck.pages }, (_, i) => i + 1);
         </li>
       ))}
     </ol>
+    </div>
   </div>
 </div>
 

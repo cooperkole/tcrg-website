@@ -9,6 +9,10 @@ import rowesWharf from '../assets/photos/boston-rowes-wharf-harbor.jpg';
 import customHouse from '../assets/photos/custom-house-tower.jpg';
 import beaconHill from '../assets/photos/beacon-hill.jpg';
 import ballouHall from '../assets/photos/ballou-hall.jpg';
+import industryDataCenter from '../assets/photos/industry-data-center.jpg';
+import industryWildfire from '../assets/photos/industry-wildfire-lookout.jpg';
+import industryWind from '../assets/photos/industry-wind-farm.jpg';
+import industryChemicals from '../assets/photos/industry-chemicals.jpg';
 
 export interface Photo {
   src: ImageMetadata;
@@ -86,5 +90,55 @@ export const photos = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Ballou_Hall_at_Tufts_University_in_Medford_Massachusetts_USA_built_in_1852_by_Gridley_JF_Bryant.jpg',
     focus: '50% 48%',
+  },
+  // Work hero collage (2026-11-29): industries like those of past projects. Sector images only,
+  // never tied to a client. Public domain / CC0 only (no credit line needed; record kept in CREDITS.md).
+  industryDataCenter: {
+    src: industryDataCenter,
+    file: 'industry-data-center.jpg',
+    caption: 'Data centers',
+    alt: 'Aisle between rows of black server racks in a data center',
+    author: 'Derrick Coetzee',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg',
+    focus: '55% 50%',
+  },
+  industryWildfire: {
+    src: industryWildfire,
+    file: 'industry-wildfire-lookout.jpg',
+    caption: 'Wildfire detection',
+    alt: 'Fire lookout tower above a forested valley, with a snow-capped peak behind',
+    author: 'U.S. Forest Service, Pacific Northwest Region',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:Green_Ridge_Lookout_Tower,_Deschutes_National_Forest_(34415002842).jpg',
+    license: 'Public domain',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/File:Green_Ridge_Lookout_Tower,_Deschutes_National_Forest_(34415002842).jpg',
+    source: 'https://commons.wikimedia.org/wiki/File:Green_Ridge_Lookout_Tower,_Deschutes_National_Forest_(34415002842).jpg',
+    focus: '68% 40%',
+  },
+  industryWind: {
+    src: industryWind,
+    file: 'industry-wind-farm.jpg',
+    caption: 'Wind energy',
+    alt: 'Wind turbines spread across open moorland under a wide sky',
+    author: 'rachelalienergy',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:Whitelee_Wind_Farm_turbines.jpg',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Whitelee_Wind_Farm_turbines.jpg',
+    focus: '45% 55%',
+  },
+  industryChemicals: {
+    src: industryChemicals,
+    file: 'industry-chemicals.jpg',
+    caption: 'Chemicals',
+    alt: 'Distillation columns and process buildings of a chemical plant under a dark sky',
+    author: 'WinterforceMedia',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:Petrochemical_Plant_Near_Mulhurst_Bay_Alberta_Canada_03A.jpg',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Petrochemical_Plant_Near_Mulhurst_Bay_Alberta_Canada_03A.jpg',
+    focus: '60% 70%',
   },
 } satisfies Record<string, Photo>;

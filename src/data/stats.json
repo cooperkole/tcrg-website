@@ -1,5 +1,5 @@
 {
-  "_note": "Headline numbers. Cumulative client AUM is computed in src/data/aum.ts (with sources); don't type it here. Entries with \"value\": \"TBD\" are hidden on the site until filled in. Expert calls show \"as of\" the visitor's current date (set in the browser). Home stats band order = this array (Cooper 2026-11-28: no PL/RL counts on the band; teamSize still feeds About).",
+  "_note": "Headline numbers. Cumulative client AUM is computed in src/data/aum.ts (with sources); don't type it here. Entries with \"value\": \"TBD\" are hidden on the site until filled in. Expert calls show \"as of\" the visitor's current date (set in the browser). Home stats band order = this array (Cooper 2026-11-29: AUM, 15+, 72, 2 active projects, expert calls; analysts dropped from the band; teamSize still feeds About).",
   "asOf": "2026-11-25",
   "semester": "Fall 2026",
   "stats": [
@@ -7,16 +7,6 @@
       "id": "aum",
       "value": "from aum.ts",
       "label": "Cumulative AUM of clients served"
-    },
-    {
-      "id": "analysts",
-      "value": "20+",
-      "label": "Analysts"
-    },
-    {
-      "id": "currentProjects",
-      "value": "2",
-      "label": "Active projects"
     },
     {
       "id": "projectsCompleted",
@@ -29,10 +19,20 @@
       "label": "Pages, average deck length"
     },
     {
+      "id": "currentProjects",
+      "value": "2",
+      "label": "Active projects"
+    },
+    {
       "id": "expertCalls",
       "value": "17",
       "label": "Expert calls as of",
-      "dynamicDate": true
+      "dynamicDate": true,
+      "growth": {
+        "_note": "Shown value = value + floor(days since 'from' x perWeek / 7): +1 every one or two days, +5 a week, computed in the visitor's browser (StatsBand + PhotoBand). Reset 'value' and 'from' to the real count whenever it is known.",
+        "from": "2026-11-29",
+        "perWeek": 5
+      }
     }
   ],
   "teamSize": [

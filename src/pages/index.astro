@@ -193,18 +193,15 @@ const r = recruiting.recruiting;
     <div class="container placements-head">
       <h3 class="h2-sub">Member Placement</h3>
       <p class="section-sub">{placementData.intro}</p>
-    </div>
-    <div class="hstrip placements-strip" tabindex="0" aria-label="Featured member placements, by path">
-      <div class="hstrip-track">
+      {/* Three per path, stacked: Banking, Consulting, Investing (Cooper 2026-11-29) */}
+      <div class="placement-cols">
         {placementGroups.map((g) => (
-          <div class="hstrip-group">
+          <div>
             <h4>{g.label}</h4>
-            <ul>{g.names.map((n) => <li>{n}</li>)}</ul>
+            <ul>{g.names.slice(0, 3).map((n) => <li>{n}</li>)}</ul>
           </div>
         ))}
       </div>
-    </div>
-    <div class="container">
       <a class="text-link" href={withBase('/about#placements')}>All placements</a>
     </div>
   </section>

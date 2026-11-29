@@ -1,9 +1,10 @@
 ---
 import statsData from '../data/stats.json';
 import { aumLabel } from '../data/aum';
+import { grownValue, growAttrs, GROW_SCRIPT } from '../lib/grow';
 // Hide anything still TBD; only verified numbers show.
 const stats = statsData.stats
-  .map((s) => ({ ...s, value: s.id === 'aum' ? aumLabel : s.value }))
+  .map((s) => ({ ...s, attrs: growAttrs(s), value: s.id === 'aum' ? aumLabel : grownValue(s) }))
   .filter((s) => s.value && s.value !== 'TBD');
 // Order = stats.json order. No PL/RL counts here (Cooper 2026-11-28); teamSize feeds About only.
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -16,7 +17,7 @@ const buildDate = fmt(new Date());
       {stats.map((s) => (
         <div class="stat">
           <dt>{s.label}{(s as { dynamicDate?: boolean }).dynamicDate && <> <time class="js-today">{buildDate}</time></>}</dt>
-          <dd>{s.value}</dd>
+          <dd {...s.attrs}>{s.value}</dd>
         </div>
       ))}
     </dl>
@@ -31,3 +32,4 @@ const buildDate = fmt(new Date());
     document.querySelectorAll('.js-today').forEach(function (el) { el.textContent = text; el.setAttribute('datetime', iso); });
   })();
 </script>
+<script is:inline set:html={GROW_SCRIPT}></script>

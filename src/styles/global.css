@@ -238,6 +238,11 @@ html.lenis, html.lenis body { height: auto; }
 .page-head-split .lede { margin-bottom: 0; }
 .page-head-split .ed-img { max-width: 28rem; }
 @media (min-width: 900px) { .page-head-split { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 6rem); } .page-head-split .ed-img { max-width: none; } }
+/* Work hero: 2x2 collage (3:2 tiles) of industries like past projects (2026-11-29). Right column is staggered down
+   so the four read as a collage, not a grid; every tile keeps the one image treatment (hard edges, 4:5). */
+.industry-collage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.25rem); align-items: start; }
+.industry-collage .ed-img { max-width: none; margin: 0; }
+.industry-collage .ed-img:nth-child(even) { margin-top: clamp(1.75rem, 5vw, 3.5rem); }
 .media-split { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
 @media (min-width: 900px) { .media-split { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 6rem); } }
 @media (min-width: 900px) { .media-split > .ed-img { position: sticky; top: 7rem; } }
@@ -394,10 +399,14 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 900px) {
   .deck-summary { grid-template-columns: 5fr 7fr; align-items: start; }
   /* 'About this deck' holds still while the section list scrolls past it. */
-  .deck-summary > div:first-child { position: sticky; top: calc(var(--header-h) + 2rem); }
 }
 .deck-summary h4 { margin: 0 0 1rem; font-family: var(--font-display); font-size: var(--step-2); font-weight: 450; }
 .deck-summary p { color: var(--text-2); }
+/* Contents window (motion.ts tocPin, 2026-11-29): the deck pins and only this list moves; its top
+   edge fades (--toc-fade grows from 0 as it starts moving) so items slide under the slideshow
+   (desktop) / "About this deck" (phone). Only with motion: .is-toc-pinned is set by the script. */
+.deck-sections-window.is-toc-pinned { overflow: hidden; height: var(--toc-h); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--toc-fade, 0px)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--toc-fade, 0px)); }
+.deck-sections-window.is-toc-pinned .deck-sections { will-change: transform; }
 .deck-sections { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); counter-reset: sec; }
 .deck-sections li { padding: .9rem 0; border-bottom: 1px solid var(--hairline); }
 .deck-sections a { display: flex; justify-content: space-between; gap: 1rem; text-decoration: none; color: var(--ink); font-weight: 550; }
@@ -531,8 +540,11 @@ html.deck-lock { overflow: hidden; }
 .mosaic-tile .monogram { font-size: clamp(1.1rem, 2vw, 1.5rem); }
 .placements-head { margin-top: clamp(3.5rem, 8vw, 5.5rem); }
 .h2-sub { font-size: var(--step-2); font-weight: 400; margin-bottom: .75rem; }
-.placements-strip { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
-.placements-strip:focus-visible { outline-offset: -2px; }
+.placement-cols { display: grid; gap: clamp(2rem, 5vw, 3rem) clamp(2rem, 5vw, 4rem); margin: clamp(1.75rem, 4vw, 2.5rem) 0 clamp(1.5rem, 3vw, 2rem); }
+@media (min-width: 720px) { .placement-cols { grid-template-columns: repeat(3, 1fr); } }
+.placement-cols h4 { font-family: var(--font-body); font-size: var(--step--1); font-weight: 550; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); padding-bottom: 1rem; margin: 0; border-bottom: 1px solid var(--ink); }
+.placement-cols ul { list-style: none; padding: 0; margin: 0; }
+.placement-cols li { padding: 1rem 0; border-bottom: 1px solid var(--hairline); font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); font-weight: 300; line-height: 1.15; }
 
 /* ---------- Join ---------- */
 .status-banner { display: inline-block; margin: 0 0 .5rem; padding: .9rem 1.25rem; border-left: 2px solid var(--jumbo-blue); background: var(--candle-white); font-weight: 500; max-width: 44rem; }
