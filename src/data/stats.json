@@ -1,5 +1,5 @@
 {
-  "_note": "Headline numbers. Cumulative client AUM is computed in src/data/aum.ts (with sources); don't type it here. Entries with \"value\": \"TBD\" are hidden on the site until filled in. Expert calls show \"as of\" the visitor's current date (set in the browser). Home stats band order = this array (Cooper 2026-11-29: AUM, 15+, 72, 2 active projects, expert calls; analysts dropped from the band; teamSize still feeds About).",
+  "_note": "Headline numbers. Cumulative client AUM is computed in src/data/aum.ts (with sources); don't type it here. Entries with \"value\": \"TBD\" are hidden on the site until filled in. Expert calls show \"as of\" the visitor's current date (set in the browser). Home stats band order = this array (Cooper 2026-11-29: AUM, 15+, 72, 20+ analysts, 2 active projects, expert calls; teamSize still feeds About).",
   "asOf": "2026-11-25",
   "semester": "Fall 2026",
   "stats": [
@@ -17,6 +17,11 @@
       "id": "avgDeckLength",
       "value": "72",
       "label": "Pages, average deck length"
+    },
+    {
+      "id": "analysts",
+      "value": "20+",
+      "label": "Analysts"
     },
     {
       "id": "currentProjects",

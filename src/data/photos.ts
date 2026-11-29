@@ -10,9 +10,9 @@ import customHouse from '../assets/photos/custom-house-tower.jpg';
 import beaconHill from '../assets/photos/beacon-hill.jpg';
 import ballouHall from '../assets/photos/ballou-hall.jpg';
 import industryDataCenter from '../assets/photos/industry-data-center.jpg';
-import industryWildfire from '../assets/photos/industry-wildfire-lookout.jpg';
-import industryWind from '../assets/photos/industry-wind-farm.jpg';
-import industryChemicals from '../assets/photos/industry-chemicals.jpg';
+import industryEnergy from '../assets/photos/industry-energy.jpg';
+import industryChemicalLogistics from '../assets/photos/industry-chemical-logistics.jpg';
+import industryStadium from '../assets/photos/industry-stadium.jpg';
 
 export interface Photo {
   src: ImageMetadata;
@@ -91,54 +91,55 @@ export const photos = {
     source: 'https://commons.wikimedia.org/wiki/File:Ballou_Hall_at_Tufts_University_in_Medford_Massachusetts_USA_built_in_1852_by_Gridley_JF_Bryant.jpg',
     focus: '50% 48%',
   },
-  // Work hero collage (2026-11-29): industries like those of past projects. Sector images only,
-  // never tied to a client. Public domain / CC0 only (no credit line needed; record kept in CREDITS.md).
+  // Work hero collage (Cooper 2026-11-29): vivid, ungraded photos of industries like past projects
+  // (sectors only, never a client). Not credited on the site for now: Cooper is asking the owners
+  // and will add credits before the site goes live if any do not reply. Licences recorded here + CREDITS.md.
   industryDataCenter: {
     src: industryDataCenter,
     file: 'industry-data-center.jpg',
     caption: 'Data centers',
-    alt: 'Aisle between rows of black server racks in a data center',
-    author: 'Derrick Coetzee',
-    authorUrl: 'https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg',
+    alt: 'Bundles of blue network cables plugged into green circuit boards inside a supercomputer',
+    author: 'ESO',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:Cabling_for_the_ALMA_correlator_(eso1253f).jpg',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Cabling_for_the_ALMA_correlator_(eso1253f).jpg',
+    focus: '50% 50%',
+  },
+  industryEnergy: {
+    src: industryEnergy,
+    file: 'industry-energy.jpg',
+    caption: 'Energy infrastructure',
+    alt: 'Offshore substation on yellow legs in turquoise sea, with wind turbines on the horizon',
+    author: 'Russss',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:20250329_-_Rampion_Wind_Farm_offshore_substation.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:20250329_-_Rampion_Wind_Farm_offshore_substation.jpg',
+    focus: '65% 50%',
+  },
+  industryChemicalLogistics: {
+    src: industryChemicalLogistics,
+    file: 'industry-chemical-logistics.jpg',
+    caption: 'Chemical logistics',
+    alt: 'Chemical and products tanker under way on deep blue water',
+    author: 'Gordon Leggett',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:2022-09-04_01_ACADIAN_-_IMO_9298715_tanker_%E2%80%93_St._John%E2%80%99s_NL_Canada.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:2022-09-04_01_ACADIAN_-_IMO_9298715_tanker_%E2%80%93_St._John%E2%80%99s_NL_Canada.jpg',
+    focus: '50% 62%',
+  },
+  industryStadium: {
+    src: industryStadium,
+    file: 'industry-stadium.jpg',
+    caption: 'Sports infrastructure',
+    alt: 'Empty football stadium with red seats around a green pitch under a blue sky',
+    author: 'KENNPEZU',
+    authorUrl: 'https://commons.wikimedia.org/wiki/File:Kashima_Soccer_Stadium_Interior_View.jpg',
     license: 'CC0',
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg',
-    focus: '55% 50%',
-  },
-  industryWildfire: {
-    src: industryWildfire,
-    file: 'industry-wildfire-lookout.jpg',
-    caption: 'Wildfire detection',
-    alt: 'Fire lookout tower above a forested valley, with a snow-capped peak behind',
-    author: 'U.S. Forest Service, Pacific Northwest Region',
-    authorUrl: 'https://commons.wikimedia.org/wiki/File:Green_Ridge_Lookout_Tower,_Deschutes_National_Forest_(34415002842).jpg',
-    license: 'Public domain',
-    licenseUrl: 'https://commons.wikimedia.org/wiki/File:Green_Ridge_Lookout_Tower,_Deschutes_National_Forest_(34415002842).jpg',
-    source: 'https://commons.wikimedia.org/wiki/File:Green_Ridge_Lookout_Tower,_Deschutes_National_Forest_(34415002842).jpg',
-    focus: '68% 40%',
-  },
-  industryWind: {
-    src: industryWind,
-    file: 'industry-wind-farm.jpg',
-    caption: 'Wind energy',
-    alt: 'Wind turbines spread across open moorland under a wide sky',
-    author: 'rachelalienergy',
-    authorUrl: 'https://commons.wikimedia.org/wiki/File:Whitelee_Wind_Farm_turbines.jpg',
-    license: 'CC0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Whitelee_Wind_Farm_turbines.jpg',
-    focus: '45% 55%',
-  },
-  industryChemicals: {
-    src: industryChemicals,
-    file: 'industry-chemicals.jpg',
-    caption: 'Chemicals',
-    alt: 'Distillation columns and process buildings of a chemical plant under a dark sky',
-    author: 'WinterforceMedia',
-    authorUrl: 'https://commons.wikimedia.org/wiki/File:Petrochemical_Plant_Near_Mulhurst_Bay_Alberta_Canada_03A.jpg',
-    license: 'CC0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Petrochemical_Plant_Near_Mulhurst_Bay_Alberta_Canada_03A.jpg',
-    focus: '60% 70%',
+    source: 'https://commons.wikimedia.org/wiki/File:Kashima_Soccer_Stadium_Interior_View.jpg',
+    focus: '50% 60%',
   },
 } satisfies Record<string, Photo>;

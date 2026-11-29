@@ -1,7 +1,7 @@
 # TCRG website: progress
 
 ## Status
-Current step: 14e done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). All planned steps (0-15, 14a-14e) done, plus Step 16 (Cooper's 2026-11-29 feedback); next work comes from Cooper's feedback / open placeholders.
+Current step: 14e done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). All planned steps (0-15, 14a-14e) done, plus Steps 16-17 (Cooper's 2026-11-29 feedback); next work comes from Cooper's feedback / open placeholders.
 Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not connected, see DEPLOY.md)   Repo: https://github.com/cooperkole/tcrg-website (public)
 
 ## Steps
@@ -28,6 +28,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 14e (v3, 2026-11-29): QA (V2 Step 13 + 1440/390 screenshots, grade contact sheet docs/qa/grade-contact-sheet.jpg, confidentiality grep, Lighthouse mobile 95-97). Fixed: headings held at 0.6 in full view, reveals stuck after scroll restore/#hash jumps, #deck link landing at the top, deck stack label-in-name
 
 - [x] Step 16 (2026-11-29, Cooper): home placements 3 stacked per path; stats band order + expert calls rising +5/week; Work hero industry collage; deck contents list scrolls inside a pinned deck
+- [x] Step 17 (2026-11-29, Cooper): 20+ analysts back on the band (between 72 and active projects); Work collage redone: vivid ungraded photos, bigger, touching, no captions
 
 ## Decisions (approved by Cooper)
 - Palette: Ink #0E1A2B, Jumbo Blue #002E6D (links), Tufts Blue #3E8EDE (accent, large text/dark bg only; source brand.tufts.edu/guidelines/color), Ivory #F7F4EE, Candle White #F2EDE7, text-2 #5E5C57, hairline #D9D3C7
@@ -40,7 +41,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - E-board (2026-11-26): Fares Danial (President), Luka Souza (Head of Research; staffing sheet says VP, Cooper said Head of Research), Cooper Kolehmainen (Head of Operations). Treasurer + Marketing removed from site. E-board also serves as Senior Advisors. Bios still placeholders
 - Senior Advisors (2026-11-26): upperclassmen with 3+ projects; Monish Aswani + Henry Pan = RG Academy Heads; Poorna Chakraborty, Jonathan Trinh, Max Nielsen. RG Academy block on About. Bruno dropped
 - Founders section (Mathis Weber, Otto Laakso) goes below all current staffing on About
-- Stats band (2026-11-29, supersedes 2026-11-28): $700B+ AUM, 15+ projects completed, 72 pages avg deck, 2 active projects, expert calls as of today; analysts dropped from the band. Expert calls rise on their own: stats.json expertCalls.growth {from 2026-11-29, perWeek 5}; shown = 17 + floor(days x 5/7) (+1 every 1-2 days), computed at build and again in the visitor's browser (src/lib/grow.ts; StatsBand + PhotoBand). Reset value/from to the real count when known
+- Stats band (2026-11-29, supersedes 2026-11-28): $700B+ AUM, 15+ projects completed, 72 pages avg deck, 20+ analysts, 2 active projects, expert calls as of today. Expert calls rise on their own: stats.json expertCalls.growth {from 2026-11-29, perWeek 5}; shown = 17 + floor(days x 5/7) (+1 every 1-2 days), computed at build and again in the visitor's browser (src/lib/grow.ts; StatsBand + PhotoBand). Reset value/from to the real count when known
 - Stats band (2026-11-28, superseded above): AUM, 20+ Analysts, Active projects 2, 15+ Projects completed, 72 Pages average deck length, Expert calls; order = stats.json array. No PL/RL counts on the band (teamSize still feeds About counts)
 - About (2026-11-28): no "Our story" section (Ballou image + origin stepper gone from the site; photos.ballouHall and timelines.origin kept in data, unused); site.origin is a second lede paragraph in the page head. Group photos: Project Group 1 + 2 only (board + new analyst class removed; originals still in HEADSHOTS/), kept in colour by grade-photos.mjs, CSS grayscale with colour on hover/focus (.ed-img-hover-color), 2 across
 - Stats (Fall 2026, updated 2026-11-26): 4 PLs, 4 RLs, 20 Analysts (one group, no separate new class; each member card shows "Joined <semester>" from team.json joined); "Active projects" 2; "Expert calls as of <visitor's today>" 17 (date set client-side in StatsBand); "Cumulative AUM of clients served"; total projects = 2/semester x X years (X TBD)
@@ -66,6 +67,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [ ] Chemicals scope text (placeholder until supplied)
 - [ ] PDF download of sample deck? (default: no; none shipped. If added, strip metadata first: PDF Author field = a member's name)
 - [ ] Testimonial (hidden until supplied)
+- [ ] Before launch: credit lines for the Work collage photos (3 of 4 are CC BY / BY-SA) unless the owners waive it
 - [ ] Official Tufts campus photos (ask Tufts Communications): only Ballou Hall (Commons, snowy phone shot) in use; Tisch roof + Boston-from-hilltop have no usable image
 
 ## Key files
@@ -163,6 +165,12 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - Work hero: Rowes Wharf replaced by a 2x2 collage of 3:2 tiles (right column staggered down): Data centers (server racks, CC0), Wildfire detection (USFS fire lookout tower, public domain; no free wildfire-camera photo exists on Commons), Wind energy (Whitelee, CC0), Chemicals (petrochemical plant, Alberta, CC0). Public domain/CC0 only, because the site shows no credits. Graded with the place grade; recorded in photos.ts + CREDITS.md. Sector captions only, no client. Candidates for later: blockchain (bitcoin mining farm is CC BY, needs credit), sports stadium (several CC0)
 - Deck contents (motion.ts, [data-toc-window]): the "About this deck" sticky column is gone. When the bottom of the contents window reaches the screen bottom, the whole deck pins and page scroll moves only the section list up inside its window, top edge fading (mask, 0 -> 4rem as it starts); unpins after the last section. Window = 50% of the viewport on desktop (list slides under the slideshow/thumbnails), and on phone the room left under "About this deck" so About stays fully visible. refreshPriority -1 (the process pin above shifts its start). Tabbing to a hidden section link scrolls the page to it. Reduced motion: plain full list, nothing pinned
 - Checked 1440 + 390: pin engages at the right point and releases smoothly; opacity audit clean on home + work; #deck links land on the viewer; 0 broken links; confidentiality grep 0 hits; Lighthouse mobile home 95/96/100/100, work 95/96/100/100 (a11y deduction = unrevealed items at 0.6, as in 14e; 100 with reduced motion)
+
+## Step 17 notes (2026-11-29, Cooper's feedback)
+- Stats band order: AUM, 15+ projects completed, 72 pages, 20+ analysts, 2 active projects, expert calls (stats.json array order)
+- Work hero collage replaced (supersedes the Step 16 collage): full container width under the lede, four tiles touching (gap 0), no captions, ungraded full colour (grade-photos.mjs VIVID set: resize only). Desktop: data center tall left, tanker wide top right, energy + stadium below; phone: data center + energy squares, then tanker and stadium full width 16:9. Markup inline in work.astro (Picture + LQIP), data-static so the reveals never fade it. Photos: ALMA correlator cabling (ESO, CC BY 4.0), Rampion offshore substation (Russss, CC BY-SA 4.0), chemical/products tanker Acadian (Gordon Leggett, CC BY-SA 4.0; picked over the Ramira tanker, which showed a shipping-company logo), Kashima stadium (CC0)
+- Credits: CC BY / BY-SA photos are used WITHOUT an on-site credit line for now (Cooper 2026-11-29: site not live; he is contacting the owners and will add credits before launch if they don't reply). Licences in photos.ts + CREDITS.md. Old Step 16 collage files removed
+- Checked 1440 + 390; opacity audit clean; 0 broken links; confidentiality 0 hits; Lighthouse mobile work 92/96/100/100, CLS 0
 
 ## Archive
 - Steps 0-7 (2026-11-25): plan, Astro 7 repo, content, pages, design system, Commons photography, SEO (canonical/OG/JSON-LD/sitemap), GitHub Pages deploy (preview at /tcrg-website/). Cooper does DNS per DEPLOY.md; Wix untouched

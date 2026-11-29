@@ -28,6 +28,9 @@ const STRENGTH = {
 
 // File name -> treatment. Anything not listed in source/photos/ gets "place".
 const KEEP = new Set(['boston-skyline-harbor-dusk.jpg']);
+// Full colour, only resized: the Work hero industry collage is meant to stand out from the
+// graded set in vivid colour (Cooper, 2026-11-29).
+const VIVID = new Set(['industry-data-center.jpg', 'industry-energy.jpg', 'industry-chemical-logistics.jpg', 'industry-stadium.jpg']);
 
 const sets = [
   { from: 'source/photos', to: 'src/assets/photos', kind: 'place' },
@@ -92,7 +95,8 @@ for (const set of sets) {
       console.log(`kept   ${f}`);
       continue;
     }
-    const size = await grade(join(from, f), out, STRENGTH[set.kind]);
-    console.log(`graded ${f} (${set.kind}, ${size})`);
+    const kind = VIVID.has(f) ? 'vivid' : set.kind;
+    const size = await grade(join(from, f), out, VIVID.has(f) ? STRENGTH.people : STRENGTH[set.kind]);
+    console.log(`graded ${f} (${kind}, ${size})`);
   }
 }

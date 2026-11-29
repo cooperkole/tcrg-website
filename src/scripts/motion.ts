@@ -401,7 +401,7 @@ function init() {
       // .placement-col): split plain DIV and UL wrappers taller than 15% of the viewport into their
       // parts (lists too), inside reveal groups as well (3 levels). Cards (article, li) stay whole.
       function collect(el: Element, depth: number) {
-        if (el.matches('[data-tl], [data-ed-img]')) return;
+        if (el.matches('[data-tl], [data-ed-img], [data-static]')) return;
         if (el.matches(groups)) { for (const c of el.children) collect(c, depth + 1); return; }
         if (depth < 3 && (el.tagName === 'DIV' || el.tagName === 'UL') && el.children.length > 1 && (el as HTMLElement).offsetHeight > vh * 0.15) {
           for (const c of el.children) collect(c, depth + 1);

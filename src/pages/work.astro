@@ -2,7 +2,8 @@
 import { withBase } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import ContactCta from '../components/ContactCta.astro';
-import EditorialImage from '../components/EditorialImage.astro';
+import { Picture } from 'astro:assets';
+import { lqip } from '../lib/lqip';
 import { photos } from '../data/photos';
 import site from '../data/site.json';
 import timelines from '../data/timelines.json';
@@ -14,19 +15,24 @@ import stats from '../data/stats.json';
 const decks = deckData.decks.filter((d) => d.live);
 const liveDeck = (id?: string) => decks.find((d) => d.id === id);
 const team = stats.projectTeam;
+// Hero collage (Cooper 2026-11-29): four vivid, touching tiles, no captions. Order = grid areas a-d.
+const collage = [photos.industryDataCenter, photos.industryChemicalLogistics, photos.industryEnergy, photos.industryStadium];
+const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
 ---
 <Base title="Our Work | Tufts Capital Research Group" description="Services, engagement process and selected sectors from Tufts Capital Research Group.">
   <section class="page-head">
-    <div class="container page-head-split">
-      <div>
-        <p class="eyebrow">Our Work</p>
-        <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
-        <p class="lede">{site.whatWeDo}</p>
-      </div>
-      {/* Industries like those of past projects (sectors only, never a client). Rowes Wharf kept in photos.ts, unused. */}
-      <div class="industry-collage">
-        {[photos.industryDataCenter, photos.industryWildfire, photos.industryWind, photos.industryChemicals].map((p) => (
-          <EditorialImage src={p.src} alt={p.alt} file={p.file} ratio="3:2" focus={p.focus} caption={p.caption} sizes="(min-width: 900px) 17vw, 46vw" />
+    <div class="container">
+      <p class="eyebrow">Our Work</p>
+      <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
+      <p class="lede">{site.whatWeDo}</p>
+      {/* Industries like those of past projects (sectors only, never a client). data-static: never faded by the reveals. */}
+      <div class="industry-collage" data-static>
+        {collage.map((p, i) => (
+          <div class="industry-tile" style={`background-image:url(${collageLqip[i]})`}>
+            <Picture src={p.src} alt={p.alt} formats={['avif', 'webp']} widths={[480, 720, 960, 1280, 1600]} quality={62}
+              sizes={i === 0 ? '(min-width: 900px) 40vw, 50vw' : i === 1 ? '(min-width: 900px) 52vw, 100vw' : '(min-width: 900px) 26vw, 50vw'}
+              loading={i < 2 ? 'eager' : 'lazy'} decoding="async" style={`object-position: ${p.focus}`} />
+          </div>
         ))}
       </div>
     </div>
