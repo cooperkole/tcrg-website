@@ -30,6 +30,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 16 (2026-11-29, Cooper): home placements 3 stacked per path; stats band order + expert calls rising +5/week; Work hero industry collage; deck contents list scrolls inside a pinned deck
 - [x] Step 17 (2026-11-29, Cooper): 20+ analysts back on the band (between 72 and active projects); Work collage redone: vivid ungraded photos, bigger, touching, no captions
 - [x] Step 18 (2026-11-29, Cooper): e-board order Fares, Cooper (Head of Operations, second in command), Luka; Pedro Da Costa moved to Research Leads; home members heading "The students behind the work", one row plus a faded row under a "Meet the team" button
+- [x] Step 19 (2026-11-29, Cooper): Work hero is now a full-bleed strip of 8 vivid photos gliding right to left (no pause on hover); blue-cable photo replaced by Cooper's data center; his chips, renewables, hydrogen plant and pharma photos added
 
 ## Decisions (approved by Cooper)
 - Palette: Ink #0E1A2B, Jumbo Blue #002E6D (links), Tufts Blue #3E8EDE (accent, large text/dark bg only; source brand.tufts.edu/guidelines/color), Ivory #F7F4EE, Candle White #F2EDE7, text-2 #5E5C57, hairline #D9D3C7
@@ -187,3 +188,10 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - stats.json teamSize (About group counts): Research Leads 4 -> 5, Analysts 20 -> 19. The home band's "20+ Analysts" is a separate entry and was left as is.
 - Home mosaic: fixed columns (6 phone, 10 from 600px, 14 from 1000px) so exactly two rows show; row 2 fades out with a mask; tiles past row two are hidden; "Meet the team" is a button centred on row 2 (data-static, so the reveal tween does not overwrite its centring transform).
 - Checked at 1440 and 375: 2 rows, 28 and 12 tiles; About shows the new order and Research Leads (5). 0 broken links.
+
+## Step 19 notes (2026-11-29, Cooper's feedback)
+- Cooper's photos (Images/, kept untracked like HEADSHOTS/) copied to source/photos as industry-data-center-aisle, -chips, -renewables, -hydrogen, -pharma; graded as VIVID (resize only, colour kept). The ESO blue-cable photo is removed from the site (CREDITS row marked unused).
+- Strip order: data center, hydrogen plant, stadium, chips, offshore substation, pharma, tanker, renewables. Kept from Step 17: substation, tanker, stadium.
+- Markup in work.astro: the set is rendered twice (copy aria-hidden, alt "") and the track moves by -50% with a CSS animation, so the loop is seamless. 95s per loop on desktop, 60s on phone; no :hover pause. Full bleed (outside .container), overflow hidden, no page-level horizontal scroll. Reduced motion: still, scrollable by hand, copy hidden.
+- Only the first two photos load eagerly, the first with fetchpriority high; quality 55. Lighthouse mobile Work: 91 perf / 96 a11y (86 before those tweaks). 0 broken links, confidentiality 0 hits. No logos in the new photos.
+- Sources of the five new photos unknown to me: Cooper is clearing them with the owners; credits before launch if needed. Pharma (738px) and chips (1000px) are small originals and may look slightly soft on large retina screens.

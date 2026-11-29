@@ -9,7 +9,11 @@ import rowesWharf from '../assets/photos/boston-rowes-wharf-harbor.jpg';
 import customHouse from '../assets/photos/custom-house-tower.jpg';
 import beaconHill from '../assets/photos/beacon-hill.jpg';
 import ballouHall from '../assets/photos/ballou-hall.jpg';
-import industryDataCenter from '../assets/photos/industry-data-center.jpg';
+import industryDataCenter from '../assets/photos/industry-data-center-aisle.jpg';
+import industryChips from '../assets/photos/industry-chips.jpg';
+import industryRenewables from '../assets/photos/industry-renewables.jpg';
+import industryHydrogen from '../assets/photos/industry-hydrogen.jpg';
+import industryPharma from '../assets/photos/industry-pharma.jpg';
 import industryEnergy from '../assets/photos/industry-energy.jpg';
 import industryChemicalLogistics from '../assets/photos/industry-chemical-logistics.jpg';
 import industryStadium from '../assets/photos/industry-stadium.jpg';
@@ -94,16 +98,65 @@ export const photos = {
   // Work hero collage (Cooper 2026-11-29): vivid, ungraded photos of industries like past projects
   // (sectors only, never a client). Not credited on the site for now: Cooper is asking the owners
   // and will add credits before the site goes live if any do not reply. Licences recorded here + CREDITS.md.
+  // Supplied by Cooper 2026-11-29 (Images/ folder); owners being asked, credits before launch if needed.
   industryDataCenter: {
     src: industryDataCenter,
-    file: 'industry-data-center.jpg',
+    file: 'industry-data-center-aisle.jpg',
     caption: 'Data centers',
-    alt: 'Bundles of blue network cables plugged into green circuit boards inside a supercomputer',
-    author: 'ESO',
-    authorUrl: 'https://commons.wikimedia.org/wiki/File:Cabling_for_the_ALMA_correlator_(eso1253f).jpg',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    source: 'https://commons.wikimedia.org/wiki/File:Cabling_for_the_ALMA_correlator_(eso1253f).jpg',
+    alt: 'Long data center aisle between server racks lit in blue and green',
+    author: 'Supplied by TCRG (owner credit pending)',
+    authorUrl: '',
+    license: 'Permission requested from the owner',
+    licenseUrl: '',
+    source: '',
+    focus: '50% 50%',
+  },
+  industryChips: {
+    src: industryChips,
+    file: 'industry-chips.jpg',
+    caption: 'Semiconductors',
+    alt: 'Circuit boards with processors moving along an automated assembly line',
+    author: 'Supplied by TCRG (owner credit pending)',
+    authorUrl: '',
+    license: 'Permission requested from the owner',
+    licenseUrl: '',
+    source: '',
+    focus: '50% 50%',
+  },
+  industryRenewables: {
+    src: industryRenewables,
+    file: 'industry-renewables.jpg',
+    caption: 'Renewable energy',
+    alt: 'Rows of solar panels and wind turbines in front of mountains under heavy clouds',
+    author: 'Supplied by TCRG (owner credit pending)',
+    authorUrl: '',
+    license: 'Permission requested from the owner',
+    licenseUrl: '',
+    source: '',
+    focus: '50% 50%',
+  },
+  industryHydrogen: {
+    src: industryHydrogen,
+    file: 'industry-hydrogen.jpg',
+    caption: 'Hydrogen and chemicals',
+    alt: 'Sprawling chemical plant with blue pipework, storage spheres and tall columns under a blue sky',
+    author: 'Supplied by TCRG (owner credit pending)',
+    authorUrl: '',
+    license: 'Permission requested from the owner',
+    licenseUrl: '',
+    source: '',
+    focus: '50% 50%',
+  },
+  industryPharma: {
+    src: industryPharma,
+    file: 'industry-pharma.jpg',
+    caption: 'Pharmaceuticals',
+    alt: 'Glass vials on a filling line in a clean room, with technicians in blue gowns behind',
+    author: 'Supplied by TCRG (owner credit pending)',
+    authorUrl: '',
+    license: 'Permission requested from the owner',
+    licenseUrl: '',
+    source: '',
     focus: '50% 50%',
   },
   industryEnergy: {

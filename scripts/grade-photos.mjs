@@ -30,7 +30,7 @@ const STRENGTH = {
 const KEEP = new Set(['boston-skyline-harbor-dusk.jpg']);
 // Full colour, only resized: the Work hero industry collage is meant to stand out from the
 // graded set in vivid colour (Cooper, 2026-11-29).
-const VIVID = new Set(['industry-data-center.jpg', 'industry-energy.jpg', 'industry-chemical-logistics.jpg', 'industry-stadium.jpg']);
+const VIVID = new Set(['industry-data-center-aisle.jpg', 'industry-chips.webp', 'industry-renewables.jpg', 'industry-hydrogen.webp', 'industry-pharma.jpg', 'industry-energy.jpg', 'industry-chemical-logistics.jpg', 'industry-stadium.jpg']);
 
 const sets = [
   { from: 'source/photos', to: 'src/assets/photos', kind: 'place' },

@@ -15,8 +15,10 @@ import stats from '../data/stats.json';
 const decks = deckData.decks.filter((d) => d.live);
 const liveDeck = (id?: string) => decks.find((d) => d.id === id);
 const team = stats.projectTeam;
-// Hero collage (Cooper 2026-11-29): four vivid, touching tiles, no captions. Order = grid areas a-d.
-const collage = [photos.industryDataCenter, photos.industryChemicalLogistics, photos.industryEnergy, photos.industryStadium];
+// Hero strip (Cooper 2026-11-29): vivid, touching photos, no captions, gliding right to left without
+// stopping on hover. The set is rendered twice so the loop is seamless; the copy is hidden from screen readers.
+const collage = [photos.industryDataCenter, photos.industryHydrogen, photos.industryStadium, photos.industryChips,
+  photos.industryEnergy, photos.industryPharma, photos.industryChemicalLogistics, photos.industryRenewables];
 const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
 ---
 <Base title="Our Work | Tufts Capital Research Group" description="Services, engagement process and selected sectors from Tufts Capital Research Group.">
@@ -25,14 +27,19 @@ const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
       <p class="eyebrow">Our Work</p>
       <h1 transition:name="page-title">Market due diligence, on the vertical you choose</h1>
       <p class="lede">{site.whatWeDo}</p>
-      {/* Industries like those of past projects (sectors only, never a client). data-static: never faded by the reveals. */}
-      <div class="industry-collage" data-static>
-        {collage.map((p, i) => (
-          <div class="industry-tile" style={`background-image:url(${collageLqip[i]})`}>
-            <Picture src={p.src} alt={p.alt} formats={['avif', 'webp']} widths={[480, 720, 960, 1280, 1600]} quality={62}
-              sizes={i === 0 ? '(min-width: 900px) 40vw, 50vw' : i === 1 ? '(min-width: 900px) 52vw, 100vw' : '(min-width: 900px) 26vw, 50vw'}
-              loading={i < 2 ? 'eager' : 'lazy'} decoding="async" style={`object-position: ${p.focus}`} />
-          </div>
+    </div>
+    {/* Industries like those of past projects (sectors only, never a client). data-static: never faded by the reveals. */}
+    <div class="industry-marquee" data-static>
+      <div class="industry-track">
+        {[0, 1].map((copy) => (
+          <ul class="industry-set" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {collage.map((p, i) => (
+              <li class="industry-tile" style={`aspect-ratio:${p.src.width} / ${p.src.height};background-image:url(${collageLqip[i]})`}>
+                <Picture src={p.src} alt={copy === 1 ? '' : p.alt} formats={['avif', 'webp']} widths={[480, 720, 960, 1280]} quality={55}
+                  sizes="(min-width: 900px) 45vw, 75vw" loading={copy === 0 && i < 2 ? 'eager' : 'lazy'} fetchpriority={copy === 0 && i === 0 ? 'high' : undefined} decoding="async" style={`object-position: ${p.focus}`} />
+              </li>
+            ))}
+          </ul>
         ))}
       </div>
     </div>
