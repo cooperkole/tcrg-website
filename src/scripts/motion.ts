@@ -69,6 +69,21 @@ function init() {
   });
   lockObs.observe(root, { attributes: true, attributeFilter: ['class'] });
 
+  // #hash links (e.g. home deck stack -> /work/?slide=1#deck): the browser's smooth anchor
+  // scroll starts before this chunk loads and Lenis cancels it a few px in, leaving the page
+  // at the top. Jump to the target now and after each load-time refresh (pin spacers move it),
+  // until the visitor scrolls on their own. Offset = html scroll-padding-top (fixed header).
+  const hashEl = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  let userMoved = false;
+  const moved = () => { userMoved = true; };
+  const moveEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+  if (hashEl) moveEvents.forEach((e) => window.addEventListener(e, moved, { passive: true, once: true }));
+  const toHash = () => {
+    if (!hashEl || userMoved) return;
+    const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    lenis.scrollTo(hashEl, { immediate: true, force: true, offset: -pad });
+  };
+
   const mm = gsap.matchMedia();
   const vh = window.innerHeight;
   const belowFold = (el: Element) => el.getBoundingClientRect().top > vh * 0.95;
@@ -311,8 +326,20 @@ function init() {
           items.push(...[...child.children].filter((c) => !c.matches('[data-ed-img]')));
           continue;
         }
-        if (child.matches(groups)) items.push(...child.children);
-        else items.push(child);
+        collect(child, 0);
+      }
+      // A wrapper revealed as one item waits for its top to reach 85%, so a short heading at its
+      // top would sit at 0.6 while fully in view (.member-group, .work-deck-text, .academy,
+      // .placement-col): split plain DIV and UL wrappers taller than 15% of the viewport into their
+      // parts (lists too), inside reveal groups as well (3 levels). Cards (article, li) stay whole.
+      function collect(el: Element, depth: number) {
+        if (el.matches('[data-tl], [data-ed-img]')) return;
+        if (el.matches(groups)) { for (const c of el.children) collect(c, depth + 1); return; }
+        if (depth < 3 && (el.tagName === 'DIV' || el.tagName === 'UL') && el.children.length > 1 && (el as HTMLElement).offsetHeight > vh * 0.15) {
+          for (const c of el.children) collect(c, depth + 1);
+          return;
+        }
+        items.push(el);
       }
       reveal(items, box);
     });
@@ -325,17 +352,31 @@ function init() {
       // opacity, not autoAlpha: visibility:hidden would drop not-yet-revealed
       // content from the accessibility tree (screen readers, heading navigation).
       gsap.set(below, { opacity: 0.6, y: 14 });
+      const done = new Set<Element>();
+      const show = (batch: Element[]) => {
+        const fresh = batch.filter((el) => !done.has(el));
+        if (!fresh.length) return;
+        fresh.forEach((el) => done.add(el));
+        gsap.to(fresh, {
+          opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true,
+          stagger: { amount: Math.min(0.35, (fresh.length - 1) * 0.07) }, // big grids (mosaic) stay quick
+          clearProps: 'transform,opacity',
+        });
+      };
       ScrollTrigger.batch(below, {
         // 85% of the viewport, or as soon as a short item is wholly on screen if that is earlier
         // (an item low on screen must not sit at 0.6 while fully in view).
         start: (self: ScrollTrigger) => `top ${Math.max(85, 100 - ((self.trigger as HTMLElement).offsetHeight / window.innerHeight) * 100)}%`,
         once: true,
-        onEnter: (batch) => gsap.to(batch, {
-          opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true,
-          stagger: { amount: Math.min(0.35, (batch.length - 1) * 0.07) }, // big grids (mosaic) stay quick
-          clearProps: 'transform,opacity',
-        }),
+        onEnter: (batch) => show(batch),
       });
+      // Scroll restoration, a #hash jump or a fast fling can carry an item past its whole
+      // trigger range before it is measured: onEnter never fires and it would stay at 0.6.
+      // Reveal anything still pending whose top is already above the 85% line.
+      const sweep = () => show(below.filter((el) => el.getBoundingClientRect().top < window.innerHeight * 0.85));
+      ScrollTrigger.addEventListener('refresh', sweep);
+      ScrollTrigger.addEventListener('scrollEnd', sweep);
+      undo.push(() => { ScrollTrigger.removeEventListener('refresh', sweep); ScrollTrigger.removeEventListener('scrollEnd', sweep); });
       undo.push(() => gsap.set(below, { clearProps: 'transform,opacity' }));
     }
 
@@ -362,6 +403,8 @@ function init() {
 
   // Images and fonts change layout after load; re-measure triggers once they settle.
   const refresh = () => ScrollTrigger.refresh();
+  ScrollTrigger.addEventListener('refresh', toHash);
+  toHash();
   window.addEventListener('load', refresh, { once: true });
   document.fonts?.ready.then(refresh);
 
@@ -370,6 +413,8 @@ function init() {
     lockObs.disconnect();
     gsap.ticker.remove(raf);
     lenis.destroy();
+    moveEvents.forEach((e) => window.removeEventListener(e, moved));
+    ScrollTrigger.removeEventListener('refresh', toHash);
     window.removeEventListener('load', refresh);
     teardown = null;
   };

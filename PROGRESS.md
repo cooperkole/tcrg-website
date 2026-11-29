@@ -1,7 +1,7 @@
 # TCRG website: progress
 
 ## Status
-Current step: 14d done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). Next: 14e.
+Current step: 14e done (v3 brief: docs/BRIEF-V3.md; V3 wins on conflicts, then V2). All planned steps (0-15, 14a-14e) are done; next work comes from Cooper's feedback / open placeholders.
 Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not connected, see DEPLOY.md)   Repo: https://github.com/cooperkole/tcrg-website (public)
 
 ## Steps
@@ -25,7 +25,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 14b (v3, 2026-11-28): Composites: Custom House composite band (scrim, expert-call count + as-of date, delete tint block), Work split hero (Rowes Wharf 4:5 right; now a capped 3:2 inset under the lede). Already done in 14a: Lower Manhattan removed, Ballou two-column, group photos
 - [x] Step 14c (v3, 2026-11-28): Home restructure (investors first): work + deck stack, statement + rail, headshot mosaic + placement strip; stats band (20+ analysts, 15+ projects completed, 72-page average deck; no PL/RL counts). Also (Cooper): About group photos = Project Groups 1 + 2 only, grayscale with colour on hover; "Our story" section removed, origin line moved under the About lede
 - [x] Step 14d (v3, 2026-11-28): Pacing: reveals 450ms from 0.6 opacity + 14px, per item at 85% (earlier for short items), 70ms stagger capped at 350ms; statement fill done when fully in view; section padding ~1/3 less (100px desktop); About Leadership = side heading so Leadership/Advisors/Members are not 3 identical sections
-- [ ] Step 14e (v3): QA (V2 Step 13 + 1440/390 screenshots, grade contact sheet, confidentiality grep, Lighthouse mobile >= 90)
+- [x] Step 14e (v3, 2026-11-29): QA (V2 Step 13 + 1440/390 screenshots, grade contact sheet docs/qa/grade-contact-sheet.jpg, confidentiality grep, Lighthouse mobile 95-97). Fixed: headings held at 0.6 in full view, reveals stuck after scroll restore/#hash jumps, #deck link landing at the top, deck stack label-in-name
 
 ## Decisions (approved by Cooper)
 - Palette: Ink #0E1A2B, Jumbo Blue #002E6D (links), Tufts Blue #3E8EDE (accent, large text/dark bg only; source brand.tufts.edu/guidelines/color), Ivory #F7F4EE, Candle White #F2EDE7, text-2 #5E5C57, hairline #D9D3C7
@@ -140,6 +140,19 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - Padding: --section clamp(3.25rem, 7vw, 6.25rem) (was max 8.5rem); page-head max 6.25rem/4rem (was 9/6); statement-band max 6.5rem (was 9.5); stats-band max 3.5rem (was 5)
 - Template audit: Home, Work, Join have no 3 same-layout sections in a row. About had Leadership/Advisors/Members as heading-over-grid x3: Leadership now .lead-split (heading left 3fr, 3 cards right 9fr, >=1000px)
 - Checked: build 0 warnings; no console errors; About 1440 + 390. Scroll-timing test needs the browser pane visible (hidden pane throttles rAF, so readings were unreliable): redo the "nothing mid-fade when fully in view" check in 14e QA with the pane shown
+
+## Step 14e QA results (2026-11-29)
+- Builds (custom domain + github.io preview): 0 warnings/errors. Links: 0 broken internal refs (408 per build, incl. #anchors, srcset)
+- Audit script (browser pane, shown): scroll each page in half-viewport steps, list every element fully in view at effective opacity < 0.99, any mask-image, any viewport with no content. 1440 + 390, all 4 pages. Result after fixes: none, except intentional styles (client logos at 0.8, unselected deck thumbnails at 0.7) and the mosaic tiles mid-stagger right after a 400px jump (they finish within ~0.8s; normal scrolling brings rows in one at a time). Only mask: the client logo marquee edge fade (logos, not photos). No blank viewport-height gaps
+- Fixed (src/scripts/motion.ts): (1) a wrapper revealed as one item (About .member-group / .academy / .placement-col, home .work-deck-text) waited for its top to reach 85%, holding its short heading at 0.6 while fully in view: reveal now splits DIV/UL wrappers taller than 15% of the viewport into their parts (3 levels; cards stay whole). (2) Items carried past their whole trigger range before measuring (scroll restoration on reload, #hash jumps, flings) never got onEnter and stayed at 0.6: a sweep on ScrollTrigger refresh + scrollEnd reveals any pending item already above the 85% line. (3) Home deck stack / "Read the redacted deck" -> /work/?slide=1#deck opened at the TOP of Our Work (the browser's smooth anchor scroll was cancelled by Lenis ~8px in): motion.ts jumps to the hash target with Lenis (offset = scroll-padding-top) and again on each refresh until the visitor scrolls
+- Fixed (src/pages/index.astro): deck stack aria-label did not contain its visible caption (Lighthouse label-content-name-mismatch): now a visually-hidden lead-in + the visible caption
+- Screenshots 1440 + 390 of every page checked by eye: hard image edges, no gaps, no mid-fade text. Founders cards looked 7px misaligned in one 390 shot: mid-stagger, aligned once settled
+- Grade: docs/qa/grade-contact-sheet.jpg (no PR: we push to main; sheet in the repo instead). Custom House, Rowes Wharf, Beacon Hill share the slate grade; Group 1/2 shown grayscale as on site; hero ungraded by design (14a)
+- Confidentiality: no client name within 300 chars of a sector word in text, alt, aria or meta on any page (the deck preview's alts are empty; its accessible name names the sector only). FLAG for Cooper: per V3 14c the home order puts the client logo section directly above "Selected work" (Climate A&R, Data Centers). Separate sections, lists not parallel (7 logos vs 2 projects), so within the rule as written; reorder only if Cooper wants more distance
+- Lighthouse mobile (local preview): home 95/96/100/100, work 95/96/100/100, about 97/95/100/100, join 97/100/100/100; CLS 0 everywhere; LCP 2.5-3.0s. The a11y deduction is color-contrast on below-fold items still at the 0.6 pre-reveal opacity (Lighthouse can't scroll). With --force-prefers-reduced-motion all four pages score a11y 100 (perf 96-99), and an in-page contrast check after revealing finds no failures
+- Reduced motion: motion chunk not requested (checked via Lighthouse network log); content static and visible
+- Deck viewer keyboard: stage focusable; ArrowRight / End / Home update ?slide=2 / 61 / 1; thumbnails one Tab stop (+ the 8 section "View" links)
+- Not tested: real iOS Safari (still no device/Xcode)
 
 ## Archive
 - Steps 0-7 (2026-11-25): plan, Astro 7 repo, content, pages, design system, Commons photography, SEO (canonical/OG/JSON-LD/sitemap), GitHub Pages deploy (preview at /tcrg-website/). Cooper does DNS per DEPLOY.md; Wix untouched

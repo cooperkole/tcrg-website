@@ -104,7 +104,7 @@ const r = recruiting.recruiting;
         </ul>
       </div>
       {deck && (
-        <a class="deck-stack" href={withBase('/work/?slide=1#deck')} data-deck-stack aria-label={`Open the ${deck.title} sample deck on Our Work, slide 1 of ${deck.pages}`}>
+        <a class="deck-stack" href={withBase('/work/?slide=1#deck')} data-deck-stack>
           <span class="deck-stack-cards" style={`--n: ${stackSlides.length}; --ratio: ${deck.width} / ${deck.height}`}>
             {stackSlides.map((n, i) => (
               <img
@@ -118,6 +118,8 @@ const r = recruiting.recruiting;
               />
             ))}
           </span>
+          {/* Accessible name = this hidden lead-in + the visible caption (label-in-name, WCAG 2.5.3) */}
+          <span class="visually-hidden">Open the sample deck on Our Work: </span>
           <span class="deck-stack-cap"><span>{deck.title}</span><span>{deck.pages} slides, redacted</span></span>
         </a>
       )}
