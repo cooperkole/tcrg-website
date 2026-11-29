@@ -173,7 +173,7 @@ a:hover { color: var(--ink); }
    The script sets all start states inline, so without it (or with reduced motion)
    every element simply shows. The only CSS-held state is the hero text on first
    load, with a failsafe that shows it after 2.5s if the script never runs. */
-.motion-intro .hero h1, .motion-intro .hero .eyebrow, .motion-intro .hero-sub { visibility: hidden; animation: motion-failsafe 0s 2.5s forwards; }
+.motion-intro .hero h1, .motion-intro .hero-title, .motion-intro .hero .eyebrow, .motion-intro .hero-sub { visibility: hidden; animation: motion-failsafe 0s 2.5s forwards; }
 @keyframes motion-failsafe { to { visibility: visible; } }
 .split-line { padding-bottom: .06em; margin-bottom: -.06em; } /* room for descenders inside the line mask */
 /* Lenis smooth scroll (recommended base rules) */
@@ -201,6 +201,7 @@ html.lenis, html.lenis body { height: auto; }
 .hero-media::after { content: ''; position: absolute; inset: 0; background: rgba(14, 26, 43, .5); }
 /* In flow (not absolute) so it can never overlap the fixed header or the hero text. */
 .hero-content { padding-block: calc(var(--header-h) + 4rem) clamp(3.5rem, 8vw, 5.5rem); }
+.hero-title { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.1; color: var(--ivory); margin-bottom: 1.25rem; }
 .hero h1 { max-width: 17ch; color: var(--ivory); }
 .hero-sub { font-size: var(--step-1); max-width: 36rem; margin-top: 1.75rem; color: var(--on-dark-2); }
 
@@ -758,7 +759,7 @@ html.deck-lock { overflow: hidden; }
 @media print {
   .site-header, .nav-toggle, .skip-link { display: none; }
   .section-dark, .hero, .site-footer { background: none; color: var(--ink); }
-  .motion-intro .hero h1, .motion-intro .hero .eyebrow, .motion-intro .hero-sub { visibility: visible; }
+  .motion-intro .hero h1, .motion-intro .hero-title, .motion-intro .hero .eyebrow, .motion-intro .hero-sub { visibility: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {

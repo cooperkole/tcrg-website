@@ -103,7 +103,7 @@ function init() {
       if (media) gsap.to(media, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       if (intro) {
         const h1 = hero.querySelector<HTMLElement>('h1');
-        const rest = hero.querySelectorAll('.eyebrow, .hero-sub');
+        const rest = hero.querySelectorAll('.hero-title, .eyebrow, .hero-sub');
         // Wrapping words in elements (needed for the line split) changes text shaping
         // slightly; at some widths a line that just fits stops fitting, the split h1
         // gains a line and the hero shifts (CLS). Then use a plain fade instead.
