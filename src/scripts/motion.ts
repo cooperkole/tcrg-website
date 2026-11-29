@@ -362,7 +362,20 @@ function init() {
       if (!rail) { scrubVertical(list); return; }
       const items = [...list.querySelectorAll<HTMLElement>(':scope > .tl-item')];
       const n = items.length;
-      scrubPinned(pinEl, list, items.map((it) => [it]), items.map((_, i) => (i / n) * 0.92), 1.3);
+      const at = items.map((_, i) => (i / n) * 0.92);
+      // The weekly bracket draws open as its first step lights; its arrow turns through the weekly steps.
+      const wrap = pinEl.querySelector<HTMLElement>('.process-wrap');
+      const first = items.findIndex((it) => it.classList.contains('is-weekly'));
+      const last = items.map((it) => it.classList.contains('is-weekly')).lastIndexOf(true);
+      const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+      const loopAt = (p: number) => {
+        if (!wrap || first < 0) return;
+        const start = at[first], end = at[last + 1] ?? 1;
+        wrap.style.setProperty('--loop', String(clamp01((p - start + 0.02) / 0.08)));
+        wrap.style.setProperty('--spin', String(2 * clamp01((p - start) / (end - start))));
+      };
+      scrubPinned(pinEl, list, items.map((it) => [it]), at, 1.6, loopAt);
+      undo.push(() => { wrap?.style.removeProperty('--loop'); wrap?.style.removeProperty('--spin'); });
     });
 
     // Steppers (recruiting, origin): rail draws, steps light in sequence, once.

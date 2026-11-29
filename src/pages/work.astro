@@ -15,6 +15,7 @@ import stats from '../data/stats.json';
 const decks = deckData.decks.filter((d) => d.live);
 const liveDeck = (id?: string) => decks.find((d) => d.id === id);
 const team = stats.projectTeam;
+const weekly = timelines.engagement.repeatsWeekly;
 // Hero strip (Cooper 2026-11-29): vivid, touching photos, no captions, gliding right to left without
 // stopping on hover. The set is rendered twice so the loop is seamless; the copy is hidden from screen readers.
 const collage = [photos.industryDataCenter, photos.industryHydrogen, photos.industryStadium, photos.industryChips,
@@ -64,16 +65,26 @@ const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
       <div class="process-pin" data-tl="process">
         <h2>The engagement process</h2>
         <p class="lede">{timelines.engagement.subline}</p>
-        <ol class="process" style={`--n: ${timelines.engagement.steps.length}`}>
-          {timelines.engagement.steps.map((step, i) => (
-            <li class="process-step tl-item">
-              <span class="tl-node" aria-hidden="true"></span>
-              <span class="process-num">{String(i + 1).padStart(2, '0')}{timelines.engagement.repeatsWeekly.includes(i + 1) && <span class="process-weekly">Weekly</span>}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        {/* One bracket over the weekly steps replaces the per-step "Weekly" tags (Cooper 2026-11-29) */}
+        <p class="visually-hidden">Steps {weekly[0]} to {weekly[weekly.length - 1]} repeat every week of the semester.</p>
+        <div class="process-wrap" style={`--n: ${timelines.engagement.steps.length}; --from: ${weekly[0]}; --to: ${weekly[weekly.length - 1]}`}>
+          <div class="process-loop" aria-hidden="true"><span><span class="process-loop-icon">&#8635;</span>Repeats every week</span></div>
+          <ol class="process">
+            {timelines.engagement.steps.map((step, i) => (
+              <li class:list={['process-step tl-item', {
+                'is-weekly': weekly.includes(i + 1),
+                'is-weekly-first': i + 1 === weekly[0],
+                'is-weekly-last': i + 1 === weekly[weekly.length - 1],
+              }]}>
+                <span class="tl-node" aria-hidden="true"></span>
+                <span class="process-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {i + 1 === weekly[0] && <span class="process-loop-tag" aria-hidden="true"><span class="process-loop-icon">&#8635;</span>Repeats every week</span>}
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
       <div class="project-team">
         <h3>A typical project team</h3>

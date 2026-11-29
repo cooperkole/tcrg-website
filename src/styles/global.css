@@ -609,25 +609,54 @@ html.deck-lock { overflow: hidden; }
   .media-split .stepper > .tl-item { padding-right: 0; }
 }
 
-/* Engagement process (Work): vertical rail, horizontal from 1000px */
+/* Engagement process (Work): vertical rail, horizontal from 1000px (Cooper 2026-11-29 redesign).
+   Large outlined numerals fill in as each step is reached; one bracket over the weekly steps
+   (drawn in when the first weekly step lights, its loop arrow turning through them) replaces
+   the per-step tags. Without motion everything is drawn, filled and lit. */
 .process-pin { position: relative; }
+.process-wrap { position: relative; }
 .process { list-style: none; position: relative; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0 0 0 2.25rem; display: grid; gap: 2.5rem; }
 .process::before, .process::after { content: ''; position: absolute; left: 5px; top: .45rem; bottom: .45rem; width: 1px; background: var(--hairline); }
 .process::after { background: var(--ink); transform-origin: top; transform: scaleY(var(--fill, 1)); }
 .process-step { position: relative; }
 .process-step .tl-node { left: -2.25rem; top: .3rem; }
-.process-num { display: block; margin-bottom: .75rem; font-size: var(--step--1); font-weight: 550; letter-spacing: .12em; color: var(--text-2); }
+.process-num { display: block; margin-bottom: .5rem; font-family: var(--font-display); font-size: clamp(2.5rem, 2rem + 2.2vw, 4rem); font-weight: 300; line-height: 1; letter-spacing: -.01em; color: var(--ink);
+  -webkit-text-stroke: 1px var(--ink); transition: color .45s var(--ease), -webkit-text-stroke-color .45s var(--ease); }
 .process-step h3 { margin-bottom: .6rem; }
-.process-weekly { display: inline-flex; align-items: center; gap: .3rem; margin-left: .75rem; padding: .15rem .45rem; background: var(--jumbo-blue); color: var(--ivory); font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; vertical-align: .1em; }
-.process-weekly::before { content: '\21BB'; font-size: .85rem; letter-spacing: 0; line-height: 1; }
 .process-step p { font-size: .9375rem; color: var(--text-2); margin: 0; }
+.process-step h3, .process-step p { transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.tl-anim .process-step:not(.is-lit) .process-num { color: transparent; -webkit-text-stroke-color: var(--hairline); }
+.tl-anim .process-step:not(.is-lit) h3, .tl-anim .process-step:not(.is-lit) p { opacity: .28; transform: translateY(.4rem); }
+.tl-anim .process-step.is-current .process-num { color: var(--jumbo-blue); -webkit-text-stroke-color: var(--jumbo-blue); }
+.tl-anim .process-step.is-current .tl-node { background: var(--jumbo-blue); }
+.process-loop-icon { display: inline-block; margin-right: .45rem; font-size: 1rem; letter-spacing: 0; line-height: 1; transform: rotate(calc(var(--spin, 0) * 1turn)); }
+.process-loop > span, .process-loop-tag { font-size: .75rem; font-weight: 550; letter-spacing: .12em; text-transform: uppercase; color: var(--jumbo-blue); white-space: nowrap; }
+/* Narrow: a bracket down the right of the weekly steps, the label once at its top */
+.process-loop { display: none; }
+.process-loop-tag { display: flex; align-items: center; margin: 0 0 .6rem; }
+.process-step.is-weekly { padding-right: 1.75rem; }
+.process-step.is-weekly::after { content: ''; position: absolute; right: 0; top: 0; bottom: -2.5rem; width: .6rem; border-right: 1px solid var(--jumbo-blue); }
+.process-step.is-weekly-first::after { border-top: 1px solid var(--jumbo-blue); }
+.process-step.is-weekly-last::after { bottom: 0; border-bottom: 1px solid var(--jumbo-blue); }
 @media (min-width: 1000px) {
-  .process { padding: 2.5rem 0 0; grid-template-columns: repeat(var(--n), 1fr); gap: var(--gap); }
+  .process-wrap { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 3.5rem; }
+  .process { margin-top: 0; padding: 2.5rem 0 0; grid-template-columns: repeat(var(--n), 1fr); gap: var(--gap); }
   .process::before, .process::after { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 1px; }
   .process::after { transform-origin: left; transform: scaleX(var(--fill, 1)); }
   .process-step .tl-node { left: 0; top: -2.5rem; }
-  .process-num { margin-bottom: 2rem; }
+  .process-num { margin-bottom: 1.25rem; }
+  .process-loop-tag { display: none; }
+  .process-step.is-weekly { padding-right: 0; }
+  .process-step.is-weekly::after { display: none; }
+  /* The bracket: from the left edge of the first weekly column to the right edge of the last */
+  .process-loop { display: block; position: absolute; top: 1rem; height: 2rem;
+    left: calc((100% + var(--gap)) * (var(--from) - 1) / var(--n));
+    width: calc((100% + var(--gap)) * (var(--to) - var(--from) + 1) / var(--n) - var(--gap));
+    border: 1px solid var(--jumbo-blue); border-bottom: 0;
+    clip-path: inset(0 calc(50% * (1 - var(--loop, 1))) 0 calc(50% * (1 - var(--loop, 1)))); }
+  .process-loop > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; padding: 0 .9rem; background: var(--bg-tl, var(--ivory)); }
 }
+@media (prefers-reduced-motion: reduce) { .process-num, .process-step h3, .process-step p { transition: none; } }
 
 /* A week as an analyst (Join): day track from 900px, vertical stepper below */
 .week-track { display: none; }

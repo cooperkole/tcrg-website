@@ -31,6 +31,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - [x] Step 17 (2026-11-29, Cooper): 20+ analysts back on the band (between 72 and active projects); Work collage redone: vivid ungraded photos, bigger, touching, no captions
 - [x] Step 18 (2026-11-29, Cooper): e-board order Fares, Cooper (Head of Operations, second in command), Luka; Pedro Da Costa moved to Research Leads; home members heading "The students behind the work", one row plus a faded row under a "Meet the team" button
 - [x] Step 19 (2026-11-29, Cooper): Work hero is now a full-bleed strip of 8 vivid photos gliding right to left (no pause on hover); blue-cable photo replaced by Cooper's data center; his chips, renewables, hydrogen plant and pharma photos added
+- [x] Step 20 (2026-11-29, Cooper): Synthesis now ends "with clear insights"; engagement process timeline redesigned (one weekly bracket, numerals that fill in, steps that brighten, turning loop arrow)
 
 ## Decisions (approved by Cooper)
 - Palette: Ink #0E1A2B, Jumbo Blue #002E6D (links), Tufts Blue #3E8EDE (accent, large text/dark bg only; source brand.tufts.edu/guidelines/color), Ivory #F7F4EE, Candle White #F2EDE7, text-2 #5E5C57, hairline #D9D3C7
@@ -195,3 +196,8 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - Markup in work.astro: the set is rendered twice (copy aria-hidden, alt "") and the track moves by -50% with a CSS animation, so the loop is seamless. 95s per loop on desktop, 60s on phone; no :hover pause. Full bleed (outside .container), overflow hidden, no page-level horizontal scroll. Reduced motion: still, scrollable by hand, copy hidden.
 - Only the first two photos load eagerly, the first with fetchpriority high; quality 55. Lighthouse mobile Work: 91 perf / 96 a11y (86 before those tweaks). 0 broken links, confidentiality 0 hits. No logos in the new photos.
 - Sources of the five new photos unknown to me: Cooper is clearing them with the owners; credits before launch if needed. Pharma (738px) and chips (1000px) are small originals and may look slightly soft on large retina screens.
+
+## Step 20 notes (2026-11-29, Cooper's feedback)
+- timelines.json: Synthesis body ends "with clear insights" (was "a clear point of view").
+- Engagement process (work.astro, global.css, motion.ts): the three "Weekly" tags are gone. One bracket over steps 2-4 labelled "Repeats every week" (desktop: above the rail, spanning the weekly columns; phone: down the right of the weekly steps, label once on Research). Step numbers are large display numerals: outlined until reached, ink once lit, Jumbo blue for the current step (node too). Unlit titles and bodies sit at 0.28 opacity, 0.4rem low, and rise as they light. On desktop the bracket draws open from its centre as Research lights and its arrow turns twice through the weekly steps; pin length 1.3 -> 1.6 viewports. Phone keeps the per-step scroll lighting. Without motion everything is drawn and lit. A visually hidden line tells screen readers steps 2-4 repeat weekly.
+- Checked at 1440 (start, mid, end of the pin) and 375. 0 broken links, confidentiality 0 hits.
