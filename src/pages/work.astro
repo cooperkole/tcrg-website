@@ -68,7 +68,7 @@ const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
         {/* One bracket over the weekly steps replaces the per-step "Weekly" tags (Cooper 2026-11-29) */}
         <p class="visually-hidden">Steps {weekly[0]} to {weekly[weekly.length - 1]} repeat every week of the semester.</p>
         <div class="process-wrap" style={`--n: ${timelines.engagement.steps.length}; --from: ${weekly[0]}; --to: ${weekly[weekly.length - 1]}`}>
-          <div class="process-loop" aria-hidden="true"><span><span class="process-loop-icon">&#8635;</span>Repeats every week</span></div>
+          <div class="process-loop" aria-hidden="true"><span><span class="process-loop-icon">&#8635;</span>Repeats weekly</span></div>
           <ol class="process">
             {timelines.engagement.steps.map((step, i) => (
               <li class:list={['process-step tl-item', {
@@ -78,7 +78,7 @@ const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
               }]}>
                 <span class="tl-node" aria-hidden="true"></span>
                 <span class="process-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                {i + 1 === weekly[0] && <span class="process-loop-tag" aria-hidden="true"><span class="process-loop-icon">&#8635;</span>Repeats every week</span>}
+                {i + 1 === weekly[0] && <span class="process-loop-tag" aria-hidden="true"><span class="process-loop-icon">&#8635;</span>Repeats weekly</span>}
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </li>

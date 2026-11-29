@@ -653,7 +653,7 @@ html.deck-lock { overflow: hidden; }
     left: calc((100% + var(--gap)) * (var(--from) - 1) / var(--n));
     width: calc((100% + var(--gap)) * (var(--to) - var(--from) + 1) / var(--n) - var(--gap));
     border: 1px solid var(--jumbo-blue); border-bottom: 0;
-    clip-path: inset(0 calc(50% * (1 - var(--loop, 1))) 0 calc(50% * (1 - var(--loop, 1)))); }
+    clip-path: inset(-1.5rem calc(50% * (1 - var(--loop, 1))) 0 calc(50% * (1 - var(--loop, 1)))); }
   .process-loop > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; padding: 0 .9rem; background: var(--bg-tl, var(--ivory)); }
 }
 @media (prefers-reduced-motion: reduce) { .process-num, .process-step h3, .process-step p { transition: none; } }
