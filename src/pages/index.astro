@@ -178,17 +178,20 @@ const r = recruiting.recruiting;
   <section class="section members-band" id="members">
     <div class="container">
       <p class="eyebrow">Members</p>
-      <h2>The people who build the decks</h2>
-      <ul class="mosaic" aria-label={`${mosaic.length} TCRG members, ${team.semester}`}>
-        {mosaic.map((m) => (
-          <li class:list={['mosaic-tile', { 'mosaic-tile-empty': !m.src }]}>
-            {m.src
-              ? <Image src={m.src} alt={m.name} width={200} height={250} fit="cover" loading="lazy" decoding="async" />
-              : <span class="monogram" role="img" aria-label={m.name}>{m.initials}</span>}
-          </li>
-        ))}
-      </ul>
-      <a class="text-link" href={withBase('/about#members')}>Meet the team</a>
+      <h2>The students behind the work</h2>
+      {/* One full row, a faded second row with the button over it; tiles past row two are hidden (Cooper 2026-11-29) */}
+      <div class="mosaic-wrap">
+        <ul class="mosaic" aria-label={`${mosaic.length} TCRG members, ${team.semester}`}>
+          {mosaic.map((m) => (
+            <li class:list={['mosaic-tile', { 'mosaic-tile-empty': !m.src }]}>
+              {m.src
+                ? <Image src={m.src} alt={m.name} width={200} height={250} fit="cover" loading="lazy" decoding="async" />
+                : <span class="monogram" role="img" aria-label={m.name}>{m.initials}</span>}
+            </li>
+          ))}
+        </ul>
+        <a class="button mosaic-more" data-static href={withBase('/about#members')}>Meet the team</a>
+      </div>
     </div>
     <div class="container placements-head">
       <h3 class="h2-sub">Member Placement</h3>

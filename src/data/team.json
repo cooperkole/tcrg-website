@@ -10,18 +10,18 @@
       "linkedin": "https://www.linkedin.com/in/faresdanial/"
     },
     {
-      "name": "Luka Souza",
-      "role": "Head of Research",
-      "bio": "",
-      "photo": "luka-souza.jpg",
-      "linkedin": "https://www.linkedin.com/in/luka-souza01/"
-    },
-    {
       "name": "Cooper Kolehmainen",
       "role": "Head of Operations",
       "bio": "",
       "photo": "cooper-kolehmainen.jpg",
       "linkedin": "https://www.linkedin.com/in/cooper-kolehmainen/"
+    },
+    {
+      "name": "Luka Souza",
+      "role": "Head of Research",
+      "bio": "",
+      "photo": "luka-souza.jpg",
+      "linkedin": "https://www.linkedin.com/in/luka-souza01/"
     }
   ],
   "members": {
@@ -83,6 +83,13 @@
         "photo": "anshul-khakhar.jpg",
         "linkedin": "https://www.linkedin.com/in/anshul-khakhar/",
         "joined": "Spring 2025"
+      },
+      {
+        "name": "Pedro Da Costa",
+        "project": "Bain Cap",
+        "photo": "pedro-da-costa.jpg",
+        "linkedin": "https://www.linkedin.com/in/pedro-martinsdacosta/",
+        "joined": "Spring 2026"
       }
     ],
     "analysts": [
@@ -119,13 +126,6 @@
         "project": "P3TR",
         "photo": "",
         "linkedin": "https://www.linkedin.com/in/evan-waters-31081a382/",
-        "joined": "Spring 2026"
-      },
-      {
-        "name": "Pedro Da Costa",
-        "project": "Bain Cap",
-        "photo": "pedro-da-costa.jpg",
-        "linkedin": "https://www.linkedin.com/in/pedro-martinsdacosta/",
         "joined": "Spring 2026"
       },
       {
