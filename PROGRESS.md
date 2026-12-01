@@ -61,7 +61,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 
 ## Placeholders still open
 - [ ] E-board and Senior Advisor bios (optional "bio" in team.json/advisors.json; no bio line renders while empty)
-- [ ] Headshots missing (monogram shown): Anvitha Paruchuri, Vivaan Misra, Evan Waters, Will Moldenhauer, Henry Pan, Poorna Chakraborty, Jonathan Trinh.
+- [ ] Headshots missing (monogram shown): Anvitha Paruchuri, Vivaan Misra, Evan Waters, Will Moldenhauer. (Senior Advisor headshots all in as of 2026-12-01.)
 - [ ] Mercer status + AUM source
 - [ ] Clients given a heads-up that their logos are on the site
 - [ ] Spring 2027 exact recruiting dates + status
@@ -204,3 +204,4 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 
 ## Step 22 notes (2026-12-01, Cooper's copy)
 - advisors.json: bios added for all five Senior Advisors (Cooper's text). Light grammar edits: Henry "Bringing technical slide-making skills and knowledge of the biopharma space"; Max "at a wealth management firm in London".
+- Headshots added for Henry Pan, Poorna Chakraborty, Jonathan Trinh (HEADSHOTS/, already 4:5; copied as-is). Every Senior Advisor now has a photo.
