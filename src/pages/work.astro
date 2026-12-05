@@ -112,7 +112,7 @@ const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
                 {c.scope.map((s) => <li>{s}</li>)}
               </ul>
             )}
-            {liveDeck(c.deck) && <a class="case-link" href="#sample">Read the redacted deck</a>}
+            {liveDeck(c.deck) && <a class="case-link" href="#sample">Read the deck</a>}
           </article>
         ))}
       </div>
@@ -124,7 +124,7 @@ const collageLqip = await Promise.all(collage.map((p) => lqip(p.file)));
       <div class="container">
         <p class="eyebrow">Sample work</p>
         <h2>Read a full deck</h2>
-        <p class="lede">A complete, redacted read-deck from a recent engagement, slide by slide, in the same format every client receives.</p>
+        <p class="lede">A complete read-deck from a recent engagement, slide by slide, in the same format every client receives.</p>
         {decks.map((d) => <DeckViewer deck={d} />)}
       </div>
     </section>

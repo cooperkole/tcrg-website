@@ -205,3 +205,11 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 ## Step 22 notes (2026-12-01, Cooper's copy)
 - advisors.json: bios added for all five Senior Advisors (Cooper's text). Light grammar edits: Henry "Bringing technical slide-making skills and knowledge of the biopharma space"; Max "at a wealth management firm in London".
 - Headshots added for Henry Pan, Poorna Chakraborty, Jonathan Trinh (HEADSHOTS/, already 4:5; copied as-is). Every Senior Advisor now has a photo.
+
+## Step 23 notes (2026-12-05, Cooper's feedback)
+- stats.json: $500B+ AUM (aum.ts now rounds down to the nearest $500B; sources unchanged, total 741.8), 15+ projects, 70+ pages, 35+ "Active staff" (was 20+ Analysts), 2-3 active projects, 40+ "Expert calls per semester" (static: growth counter and "as of" date removed; the Custom House PhotoBand shows the same line).
+- Home stats band: 2 columns x 3 rows on the left, all-group photo (HEADSHOTS/TCRG All-Group Photo.jpg -> source/group-photos/all-group.jpg -> src/assets/group-photos/all-group.jpg, 2400x3000 colour; grayscale with colour on hover like About) on the right from 1000px; photo below the stats on narrower screens. Cumulative-AUM footnote removed.
+- Copy: "Read the redacted deck" -> "Read the deck"; "A complete, redacted read-deck" -> "A complete read-deck"; home deck-stack caption drops ", redacted". Left as is: DeckViewer meta "· Redacted" and "Client details are redacted."
+- About renamed "The Team" (nav, footer, 404, page eyebrow, <title>). URL stays /about/.
+- Mobile menu: the drop-down panel had background: inherit, which computed transparent, so page text showed through. Now solid ivory (ink on the home hero), with the header bar fully opaque while open.
+- Checked 1440 + 375: build clean, no console errors, no horizontal overflow; menu checked on home (hero) and The Team (scrolled).

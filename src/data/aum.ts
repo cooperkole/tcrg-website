@@ -1,6 +1,7 @@
 // Cumulative client AUM, built only from figures each client reports publicly.
 // Update a figure by changing its number, source and date. The total and the
-// displayed label are computed automatically (rounded DOWN to the nearest $50B).
+// displayed label are computed automatically (rounded DOWN to the nearest $500B: Cooper
+// 2026-12-05 wants the round "$500B+").
 //
 // Left out of the total on purpose:
 // - "A private investment fund" (current, unnamed client).
@@ -69,10 +70,10 @@ export const aumFigures: AumFigure[] = [
 
 export const aumTotalBillions = aumFigures.reduce((sum, f) => sum + f.billions, 0); // 741.81
 
-const roundStep = 50;
+const roundStep = 500;
 const roundedDown = Math.floor(aumTotalBillions / roundStep) * roundStep;
 
-// "$700B+"
+// "$500B+"
 export const aumLabel = roundedDown >= 1000
   ? `$${(roundedDown / 1000).toFixed(roundedDown % 1000 === 0 ? 0 : 1)}T+`
   : `$${roundedDown}B+`;

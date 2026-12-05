@@ -98,7 +98,7 @@ const r = recruiting.recruiting;
               <a href={withBase(c.deck ? '/work/#sample' : '/work/#projects')}>
                 <h3>{c.sector}</h3>
                 {c.summary ? <p>{c.summary}</p> : <p class="case-placeholder">{c.placeholder}</p>}
-                <span class="work-card-more">{c.deck ? 'Read the redacted deck' : 'More on Our Work'}</span>
+                <span class="work-card-more">{c.deck ? 'Read the deck' : 'More on Our Work'}</span>
               </a>
             </li>
           ))}
@@ -121,7 +121,7 @@ const r = recruiting.recruiting;
           </span>
           {/* Accessible name = this hidden lead-in + the visible caption (label-in-name, WCAG 2.5.3) */}
           <span class="visually-hidden">Open the sample deck on Our Work: </span>
-          <span class="deck-stack-cap"><span>{deck.title}</span><span>{deck.pages} slides, redacted</span></span>
+          <span class="deck-stack-cap"><span>{deck.title}</span><span>{deck.pages} slides</span></span>
         </a>
       )}
     </div>
