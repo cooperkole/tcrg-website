@@ -7,6 +7,13 @@
   },
   "advisors": [
     {
+      "name": "Poorna Chakraborty",
+      "role": "Senior Advisor",
+      "bio": "Providing valuable operational oversight and leadership insights. Incoming business analyst at McKinsey.",
+      "photo": "poorna-chakraborty.jpg",
+      "linkedin": "https://www.linkedin.com/in/poornachak27/"
+    },
+    {
       "name": "Monish Aswani",
       "role": "RG Academy Head",
       "bio": "Five semesters with the club, from analyst to co-leading the Academy. Bringing PE due diligence experience and a focus on AI and healthcare real estate. Pursuing a career on the buy side.",
@@ -19,13 +26,6 @@
       "bio": "Bringing technical slide-making skills and knowledge of the biopharma space. Incoming investment banking analyst at Jefferies.",
       "photo": "henry-pan.jpg",
       "linkedin": "https://www.linkedin.com/in/henrypan2/"
-    },
-    {
-      "name": "Poorna Chakraborty",
-      "role": "Senior Advisor",
-      "bio": "Providing valuable operational oversight and leadership insights. Incoming business analyst at McKinsey.",
-      "photo": "poorna-chakraborty.jpg",
-      "linkedin": "https://www.linkedin.com/in/poornachak27/"
     },
     {
       "name": "Jonathan Trinh",

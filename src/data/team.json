@@ -122,13 +122,6 @@
         "joined": "Spring 2026"
       },
       {
-        "name": "Evan Waters",
-        "project": "P3TR",
-        "photo": "",
-        "linkedin": "https://www.linkedin.com/in/evan-waters-31081a382/",
-        "joined": "Spring 2026"
-      },
-      {
         "name": "Yasmine Danial",
         "project": "P3TR",
         "photo": "yasmine-danial.jpg",
@@ -244,15 +237,15 @@
   ],
   "groupPhotos": [
     {
-      "label": "Project Group 1",
+      "label": "Project Talos Team",
       "photo": "group-1.jpg",
-      "alt": "TCRG Project Group 1, Fall 2026, in suits on a brick staircase",
+      "alt": "TCRG Project Talos Team, Fall 2026, in suits on a brick staircase",
       "focus": "50% 45%"
     },
     {
-      "label": "Project Group 2",
+      "label": "Project P3 Team",
       "photo": "group-2.jpg",
-      "alt": "TCRG Project Group 2, Fall 2026, in suits on a brick staircase",
+      "alt": "TCRG Project P3 Team, Fall 2026, in suits on a brick staircase",
       "focus": "50% 45%"
     }
   ],

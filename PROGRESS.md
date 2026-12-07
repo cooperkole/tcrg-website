@@ -61,7 +61,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 
 ## Placeholders still open
 - [ ] E-board and Senior Advisor bios (optional "bio" in team.json/advisors.json; no bio line renders while empty)
-- [ ] Headshots missing (monogram shown): Anvitha Paruchuri, Vivaan Misra, Evan Waters, Will Moldenhauer. (Senior Advisor headshots all in as of 2026-12-01.)
+- [ ] Headshots missing (monogram shown): Anvitha Paruchuri, Vivaan Misra, Will Moldenhauer. (Senior Advisor headshots all in as of 2026-12-01.)
 - [ ] Mercer status + AUM source
 - [ ] Clients given a heads-up that their logos are on the site
 - [ ] Spring 2027 exact recruiting dates + status
@@ -213,3 +213,9 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - About renamed "The Team" (nav, footer, 404, page eyebrow, <title>). URL stays /about/.
 - Mobile menu: the drop-down panel had background: inherit, which computed transparent, so page text showed through. Now solid ivory (ink on the home hero), with the header bar fully opaque while open.
 - Checked 1440 + 375: build clean, no console errors, no horizontal overflow; menu checked on home (hero) and The Team (scrolled).
+
+## Step 24 notes (2026-12-07, Cooper's feedback)
+- About: group photo captions/alt "Project Group 1/2" -> "Project Talos Team" / "Project P3 Team" (file names unchanged); PL/RL/analyst section heading "Members" -> "Active Staff" (anchor #members unchanged).
+- advisors.json: Poorna Chakraborty listed first.
+- Cooper's headshot replaced (HEADSHOTS/Cooper Final Headshot.jpg, resized to 1200x1500).
+- Removed one analyst from team.json; About analyst count 19 -> 18.
