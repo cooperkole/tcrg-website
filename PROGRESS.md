@@ -61,7 +61,7 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 
 ## Placeholders still open
 - [ ] E-board and Senior Advisor bios (optional "bio" in team.json/advisors.json; no bio line renders while empty)
-- [ ] Headshots missing (monogram shown): Anvitha Paruchuri, Vivaan Misra, Will Moldenhauer. (Senior Advisor headshots all in as of 2026-12-01.)
+- [ ] Headshots missing (monogram shown): Anvitha Paruchuri, Will Moldenhauer. (Senior Advisor headshots all in as of 2026-12-01.)
 - [ ] Mercer status + AUM source
 - [ ] Clients given a heads-up that their logos are on the site
 - [ ] Spring 2027 exact recruiting dates + status
@@ -219,3 +219,4 @@ Live URL: https://cooperkole.github.io/tcrg-website/ (preview; custom domain not
 - advisors.json: Poorna Chakraborty listed first.
 - Cooper's headshot replaced (HEADSHOTS/Cooper Final Headshot.jpg, resized to 1200x1500).
 - Removed one analyst from team.json; About analyst count 19 -> 18.
+- Headshots (2026-12-09): Poorna Chakraborty replaced (final: NEW POORNA.jpg), Vivaan Misra added (HEADSHOTS/, already 4:5).
